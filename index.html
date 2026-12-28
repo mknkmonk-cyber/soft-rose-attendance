@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سوفت روز | الحضور والانصراف</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --rose:#c2185b;--rose-dark:#8e0e42;--rose-soft:#fde7f1;--ink:#2b1a22;--muted:#7a6470;
+    --bg:#fff7fa;--card:#ffffff;--line:#f0c9da;--green:#1b8a4b;--green-dark:#0f5c31;
+    --red:#d32f2f;--red-dark:#8f1d1d;--amber:#e08a00;--blue:#1565c0;--blue-dark:#0d3f7a;
+    --grey:#6d5a64;--grey-dark:#46363f;
+  }
+  html,body{margin:0;padding:0}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+  button{font-family:inherit;cursor:pointer}
+  input,select,textarea{font-family:inherit;font-size:16px;width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--rose)}
+  label{display:block;font-weight:700;margin:0 0 5px;font-size:14px}
+  .field{margin-bottom:12px;min-width:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:420px){.grid2{grid-template-columns:1fr 1fr;gap:8px}}
+  /* أزرار 3D */
+  .btn3d{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:14px;
+    padding:12px 16px;font-size:16px;font-weight:800;color:#fff;background:var(--rose);
+    box-shadow:0 5px 0 var(--rose-dark),0 8px 14px rgba(0,0,0,.18);transition:transform .05s,box-shadow .05s;
+    min-height:48px;text-align:center;word-break:break-word}
+  .btn3d:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--rose-dark),0 3px 6px rgba(0,0,0,.18)}
+  .btn3d:disabled{opacity:.45;cursor:not-allowed}
+  .btn-green{background:var(--green);box-shadow:0 5px 0 var(--green-dark),0 8px 14px rgba(0,0,0,.18)}
+  .btn-green:active:not(:disabled){box-shadow:0 1px 0 var(--green-dark)}
+  .btn-red{background:var(--red);box-shadow:0 5px 0 var(--red-dark),0 8px 14px rgba(0,0,0,.18)}
+  .btn-red:active:not(:disabled){box-shadow:0 1px 0 var(--red-dark)}
+  .btn-blue{background:var(--blue);box-shadow:0 5px 0 var(--blue-dark),0 8px 14px rgba(0,0,0,.18)}
+  .btn-blue:active:not(:disabled){box-shadow:0 1px 0 var(--blue-dark)}
+  .btn-grey{background:var(--grey);box-shadow:0 5px 0 var(--grey-dark),0 8px 14px rgba(0,0,0,.18)}
+  .btn-grey:active:not(:disabled){box-shadow:0 1px 0 var(--grey-dark)}
+  .btn-amber{background:var(--amber);box-shadow:0 5px 0 #9c5f00,0 8px 14px rgba(0,0,0,.18)}
+  .btn-amber:active:not(:disabled){box-shadow:0 1px 0 #9c5f00}
+  .btn-sm{padding:8px 12px;font-size:14px;min-height:42px;border-radius:11px}
+  .btn-block{width:100%}
+  #modeBanner{background:#fff3cd;color:#7a5b00;border-bottom:2px solid #e6c65c;text-align:center;
+    padding:8px 10px;font-weight:800;font-size:14px;position:sticky;top:0;z-index:60}
+  /* الدخول */
+  #loginView{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px 14px}
+  .login-card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 20px;width:100%;max-width:400px;
+    box-shadow:0 14px 34px rgba(194,24,91,.16)}
+  .logo{text-align:center;margin-bottom:18px}
+  .logo .rose{font-size:52px;line-height:1}
+  .logo h1{margin:6px 0 0;color:var(--rose);font-size:30px}
+  .logo p{margin:2px 0 0;color:var(--muted);font-weight:700}
+  .err{color:var(--red);font-weight:800;text-align:center;min-height:24px;margin:8px 0}
+  /* التطبيق */
+  header.top{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,var(--rose),#e91e63);color:#fff;
+    display:flex;align-items:center;gap:8px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+  header.top .brand{font-weight:900;font-size:19px;white-space:nowrap}
+  header.top .who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:14px;opacity:.95}
+  main{padding:14px 12px 104px;max-width:860px;margin:0 auto}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 14px;margin-bottom:14px;
+    box-shadow:0 6px 18px rgba(194,24,91,.08)}
+  .card h2{margin:0 0 12px;font-size:20px;color:var(--rose-dark)}
+  .clock-card{text-align:center;background:linear-gradient(160deg,#fff,var(--rose-soft))}
+  .clock-day{font-size:19px;font-weight:900}
+  .clock-date{color:var(--muted);font-weight:700}
+  .clock-time{font-size:42px;font-weight:900;color:var(--rose);direction:ltr;line-height:1.15}
+  .table-wrap{overflow-x:auto;border:2px solid var(--line);border-radius:14px;background:#fff}
+  table{border-collapse:collapse;width:100%;min-width:340px}
+  th,td{border:1px solid var(--line);padding:9px 7px;text-align:center;font-size:14px;vertical-align:middle}
+  th{background:var(--rose-soft);color:var(--rose-dark);font-weight:900;white-space:nowrap}
+  tbody tr.emp-row{cursor:pointer}
+  tbody tr.emp-row:active{background:var(--rose-soft)}
+  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}
+  .b-green{background:#e2f4e8;color:var(--green-dark)} .b-red{background:#fde4e4;color:var(--red-dark)}
+  .b-amber{background:#fff1d6;color:#8a5a00} .b-grey{background:#eee7eb;color:var(--grey-dark)}
+  .b-blue{background:#e1eefc;color:var(--blue-dark)}
+  .empty{text-align:center;color:var(--muted);font-weight:700;padding:18px 8px}
+  .notice-table{width:100%;min-width:0}
+  .notice-table td{text-align:right;font-weight:800;background:#fff8e6}
+  .notice-title{background:var(--amber)!important;color:#fff;text-align:center!important;font-size:16px}
+  .big-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .big-actions .btn3d{font-size:19px;padding:18px 8px;border-radius:18px}
+  .alert{border-radius:14px;padding:12px;font-weight:800;text-align:center;margin-bottom:12px;border:2px solid}
+  .alert-red{background:#fde4e4;color:var(--red-dark);border-color:#f3a8a8}
+  .alert-green{background:#e2f4e8;color:var(--green-dark);border-color:#9fd8b4}
+  .alert-amber{background:#fff3cd;color:#7a5b00;border-color:#e6c65c}
+  /* الشريط السفلي */
+  nav.bottom{position:fixed;bottom:0;right:0;left:0;z-index:50;background:#fff;border-top:2px solid var(--line);
+    display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+    box-shadow:0 -6px 18px rgba(0,0,0,.12)}
+  nav.bottom button{border:none;background:transparent;border-radius:14px;padding:8px 2px;font-weight:900;font-size:13px;
+    color:var(--muted);min-height:56px;line-height:1.3}
+  nav.bottom button .ic{display:block;font-size:22px;line-height:1.1}
+  nav.bottom button.active{background:var(--rose);color:#fff;box-shadow:0 4px 0 var(--rose-dark)}
+  /* منبثقات */
+  .overlay{position:fixed;inset:0;background:rgba(43,10,24,.55);z-index:80;display:none;align-items:flex-end;justify-content:center}
+  .overlay.open{display:flex}
+  .sheet{background:#fff;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+  @media(min-width:640px){.overlay{align-items:center;padding:16px}.sheet{border-radius:22px}}
+  .sheet h2{margin:0 0 12px;color:var(--rose-dark);font-size:21px;text-align:center}
+  .time-box{border:2px solid var(--line);border-radius:16px;background:var(--rose-soft);text-align:center;padding:12px;margin-bottom:14px}
+  .time-box .t{font-size:38px;font-weight:900;color:var(--rose);direction:ltr;line-height:1.15}
+  .time-box .d{font-weight:800;color:var(--ink)}
+  .stack{display:grid;gap:11px;margin-top:12px}
+  .event-line{display:flex;justify-content:space-between;gap:8px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:9px;font-weight:700;flex-wrap:wrap}
+  /* الشات */
+  .chat-box{border:2px solid var(--line);border-radius:16px;background:#fdf2f7;padding:12px;max-height:420px;overflow-y:auto;margin-bottom:12px}
+  .msg{max-width:88%;padding:10px 13px;border-radius:16px;margin-bottom:9px;font-weight:700;white-space:pre-wrap;word-break:break-word}
+  .msg.bot{background:#fff;border:2px solid var(--line);border-bottom-right-radius:4px}
+  .msg.me{background:var(--rose);color:#fff;margin-right:auto;border-bottom-left-radius:4px}
+  .chat-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .leave-strip{border:2px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:10px;background:#fff;font-weight:700}
+  .leave-strip .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+  /* الإعدادات */
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
+  .tabs button{border:2px solid var(--line);background:#fff;border-radius:13px;padding:11px 2px;font-weight:900;font-size:14px;color:var(--muted);min-height:50px}
+  .tabs button.active{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 4px 0 var(--rose-dark)}
+  .emp-line{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:10px;margin-bottom:9px;flex-wrap:wrap;background:#fff}
+  .emp-line .grow{flex:1;min-width:120px;font-weight:900}
+  .emp-line .sub{color:var(--muted);font-weight:700;font-size:13px}
+  .time-line{border:2px solid var(--line);border-radius:14px;padding:11px;margin-bottom:10px;background:#fff}
+  .time-line .nm{font-weight:900;margin-bottom:8px}
+  .time-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+  @media(max-width:420px){.time-grid{grid-template-columns:1fr 1fr}.time-grid .btn3d{grid-column:1/-1}}
+  .branch-row{border:2px dashed var(--line);border-radius:14px;padding:12px;margin-bottom:11px;background:#fffdfd}
+  .row-flex{display:flex;gap:9px;align-items:end;flex-wrap:wrap}
+  .row-flex>*{min-width:0}
+  .grow{flex:1}
+  .hint{color:var(--muted);font-weight:700;font-size:13px}
+  #printArea{display:none}
+  @media print{
+    body>*{display:none!important}
+    #printArea{display:block!important;color:#000;padding:10px}
+    #printArea h1{text-align:center;font-size:22px;margin:0 0 4px}
+    #printArea .pdate{text-align:center;margin-bottom:14px;font-weight:700}
+    #printArea table{width:100%;border-collapse:collapse}
+    #printArea th,#printArea td{border:1px solid #888;padding:7px;text-align:center;font-size:13px}
+    #printArea th{background:#eee}
+  }
+</style>
+</head>
+<body>
+<div id="modeBanner" hidden>وضع تجريبي محلي - لسه متربطش بـ Firebase</div>
+
+<!-- شاشة تسجيل الدخول -->
+<section id="loginView">
+  <form class="login-card" id="loginForm">
+    <div class="logo">
+      <div class="rose">🌹</div>
+      <h1>سوفت روز</h1>
+      <p>Soft Rose — الحضور والانصراف</p>
+    </div>
+    <div class="field"><label for="loginUser">اسم المستخدم</label>
+      <input id="loginUser" autocomplete="username" placeholder="اكتب اسم المستخدم" required></div>
+    <div class="field"><label for="loginPass">الباسورد</label>
+      <input id="loginPass" type="password" autocomplete="current-password" placeholder="اكتب الباسورد" required></div>
+    <div class="err" id="loginErr"></div>
+    <button class="btn3d btn-block" id="loginBtn" type="submit">تسجيل الدخول</button>
+    <p class="hint" style="text-align:center;margin:12px 0 0">المدير: admin / admin — والموظف يدخل باسمه والباسورد اللي الأدمن عملهوله.</p>
+  </form>
+</section>
+
+<!-- شاشة اعتماد الهاتف -->
+<section id="deviceGateView" hidden>
+  <div class="login-card" style="margin:8dvh auto">
+    <div class="logo"><div class="rose">📱</div><h1 style="font-size:24px">اعتماد الهاتف</h1></div>
+    <div class="alert alert-amber" id="deviceGateMsg">الهاتف ده لسه مش معتمد لحسابك.</div>
+    <p class="hint" id="deviceGateInfo" style="text-align:center"></p>
+    <div class="stack">
+      <button class="btn3d btn-green" id="sendDeviceRequest" type="button">أرسل طلب اعتماد الهاتف إلى المدير</button>
+      <button class="btn3d btn-red" id="deviceGateLogout" type="button">تسجيل الخروج</button>
+    </div>
+    <p class="hint" style="text-align:center">مش هتقدر تسجل حضور أو انصراف من الهاتف ده قبل ما المدير يوافق على الاعتماد. لو عندك هاتف تاني معتمد تقدر تسجل منه، واعتماد هاتف جديد مش هيلغي الهاتف الأول.</p>
+  </div>
+</section>
+
+<!-- التطبيق -->
+<div id="appView" hidden>
+  <header class="top">
+    <div class="brand">🌹 سوفت روز</div>
+    <div class="who" id="whoAmI"></div>
+    <button class="btn3d btn-red btn-sm" id="logoutBtn" type="button">خروج</button>
+  </header>
+
+  <main>
+    <!-- الرئيسية -->
+    <section id="view-home">
+      <div class="card clock-card">
+        <div class="clock-day" id="homeDay">—</div>
+        <div class="clock-date" id="homeDate">—</div>
+        <div class="clock-time" id="homeClock">--:--</div>
+      </div>
+      <div class="card" id="adminDeviceCard" hidden>
+        <h2>📱 جهاز المدير</h2>
+        <div class="alert alert-amber" id="adminDeviceStatus">—</div>
+        <button class="btn3d btn-blue btn-block" id="sendAdminDeviceRequest" type="button">أرسل طلب اعتماد هذا الجهاز كجهاز مدير</button>
+        <p class="hint">بعد ما توافق على الطلب من الإعدادات ← طلبات اعتماد الأجهزة، الجهاز ده هيقدر يدخل أي حساب موظف في أي وقت من غير ما يقف عند فحص جهاز الموظف.</p>
+      </div>
+      <div class="card">
+        <h2>حضور وانصراف النهاردة</h2>
+        <div class="field"><input id="homeSearch" type="search" placeholder="ابحث باسم الموظف…"></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>اسم الموظف</th><th>حضور</th><th>انصراف</th><th>تأخير</th><th>غياب</th></tr></thead>
+          <tbody id="homeTbody"></tbody>
+        </table></div>
+        <p class="hint">دوس على أي موظف عشان تشوف الفروع اللي سجل منها.</p>
+      </div>
+    </section>
+
+    <!-- تسجيل حضور وانصراف -->
+    <section id="view-register" hidden>
+      <div class="card">
+        <div class="table-wrap"><table class="notice-table">
+          <tr><td class="notice-title">⚠️ ملاحظة هامة للموظفين</td></tr>
+          <tr><td>• أي تأخير عن الميعاد المحدد سيؤدي إلى خصم ربع يوم</td></tr>
+          <tr><td>• مواعيد العمل الرسمية من 10 صباحاً إلى 6 مساءً ومن 11 صباحاً حتى 7 مساءً</td></tr>
+          <tr><td>• لن يتم التسجيل نهائياً إذا كنت خارج النطاق الجغرافي للفرع</td></tr>
+        </table></div>
+      </div>
+      <div class="alert alert-red" id="suspendedBanner" hidden>التسجيل متعلّق حالياً من الإدارة، مش هتقدر تسجل حضور أو انصراف دلوقتي.</div>
+      <div class="big-actions">
+        <button class="btn3d btn-green" id="openCheckin" type="button">✅ تسجيل حضور</button>
+        <button class="btn3d btn-blue" id="openCheckout" type="button">🚪 تسجيل انصراف</button>
+      </div>
+      <div class="card">
+        <div class="row-flex" style="margin-bottom:12px">
+          <h2 class="grow" style="margin:0">حالة الموظفين لحظياً</h2>
+          <button class="btn3d btn-amber btn-sm" id="openLog" type="button">📋 السجل</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>الموظف</th><th>ساعة الحضور</th><th>ساعة الانصراف</th><th>التأخيرات</th><th>الإجازة الأسبوعية</th></tr></thead>
+          <tbody id="regTbody"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- طلبات الإجازة -->
+    <section id="view-leaves" hidden>
+      <div class="card">
+        <h2>طلب إجازة</h2>
+        <div class="event-line"><span id="leaveEmpName">—</span>
+          <span>سنوية: <b id="balAnnual">0</b> يوم</span>
+          <span>عارضة: <b id="balCasual">0</b> يوم</span></div>
+        <div class="chat-box" id="chatBox"></div>
+        <div class="chat-actions" id="chatActions">
+          <button class="btn3d" id="askAnnual" type="button">إجازة سنوية</button>
+          <button class="btn3d btn-blue" id="askCasual" type="button">إجازة عارضة</button>
+        </div>
+        <div id="leaveForm" hidden style="margin-top:14px">
+          <div class="grid2">
+            <div class="field"><label for="leaveDate">اختار اليوم</label><input id="leaveDate" type="date"></div>
+            <div class="field"><label for="leaveDays">عدد الأيام</label><input id="leaveDays" type="number" min="1" max="60" value="1"></div>
+          </div>
+          <div class="field"><label for="leaveReason">نوع / سبب الإجازة</label>
+            <select id="leaveReason">
+              <option value="مصيف">مصيف</option><option value="امتحانات">امتحانات</option>
+              <option value="مرضي">مرضي</option><option value="أخرى">أخرى</option>
+            </select></div>
+          <div class="alert alert-amber" id="noBalanceMsg" hidden>لا يوجد رصيد إجازات، سوف تُخصم الإجازة من الراتب</div>
+          <div class="stack">
+            <button class="btn3d btn-amber" id="unpaidBtn" type="button" hidden>إجازة بإذن (خصم من الراتب)</button>
+            <button class="btn3d btn-green" id="sendLeave" type="button">أرسل الطلب للمدير</button>
+            <button class="btn3d btn-grey" id="cancelLeave" type="button">إلغاء</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>طلبات إجازتي</h2>
+        <div id="myLeaves"></div>
+      </div>
+      <div class="card" id="adminLeavesCard" hidden>
+        <h2>طلبات الإجازة (كل الموظفين)</h2>
+        <div class="field"><input id="adminLeaveSearch" type="search" placeholder="ابحث باسم الموظف…"></div>
+        <div class="grid2">
+          <div class="field"><label for="adminLeaveFrom">من تاريخ</label><input id="adminLeaveFrom" type="date"></div>
+          <div class="field"><label for="adminLeaveTo">إلى تاريخ</label><input id="adminLeaveTo" type="date"></div>
+        </div>
+        <button class="btn3d btn-amber btn-block" id="exportLeavesPdf" type="button" style="margin-bottom:12px">تصدير PDF</button>
+        <div id="adminLeaves"></div>
+      </div>
+    </section>
+
+    <!-- الإعدادات (أدمن فقط) -->
+    <section id="view-settings" hidden>
+      <div class="card">
+        <h2>📱 طلبات اعتماد الأجهزة <span class="badge b-amber" id="devicePendingCount">0 معلق</span></h2>
+        <div id="deviceRequestsList"></div>
+        <h3 style="margin:16px 0 8px;color:var(--rose-dark)">أجهزة المدير المعتمدة</h3>
+        <div id="adminDevicesList"></div>
+      </div>
+      <div class="tabs" id="settingsTabs">
+        <button type="button" data-tab="accounts" class="active">الحسابات</button>
+        <button type="button" data-tab="times">مواعيد</button>
+        <button type="button" data-tab="location">اللوكيشن</button>
+        <button type="button" data-tab="general">الإعدادات</button>
+      </div>
+
+      <div id="tab-accounts">
+        <div class="card">
+          <h2>إضافة موظف</h2>
+          <div class="grid2">
+            <div class="field"><label for="newName">اسم الموظف</label><input id="newName" placeholder="اسم الموظف"></div>
+            <div class="field"><label for="newPass">الباسورد</label><input id="newPass" placeholder="الباسورد"></div>
+            <div class="field"><label for="newCode">كود الموظف</label><input id="newCode" placeholder="مثال: 101"></div>
+            <div class="field"><label for="newJob">الوظيفة</label>
+              <select id="newJob"><option>منسق</option><option>أشر</option><option>مدير</option></select></div>
+            <div class="field"><label for="newAnnual">رصيد إجازة سنوية (يوم)</label><input id="newAnnual" type="number" min="0" value="21"></div>
+            <div class="field"><label for="newCasual">رصيد إجازة عارضة (يوم)</label><input id="newCasual" type="number" min="0" value="7"></div>
+            <div class="field"><label for="newWeeklyOff">يوم الإجازة الأسبوعية</label>
+              <select id="newWeeklyOff">
+                <option value="5">الجمعة</option><option value="6">السبت</option><option value="0">الأحد</option>
+                <option value="1">الاثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option>
+                <option value="4">الخميس</option><option value="-1">مفيش</option>
+              </select></div>
+            <div class="field"><label for="newIn">ميعاد الحضور الرسمي</label><input id="newIn" type="time" value="10:00"></div>
+            <div class="field"><label for="newOut">ميعاد الانصراف الرسمي</label><input id="newOut" type="time" value="18:00"></div>
+          </div>
+          <button class="btn3d btn-green btn-block" id="addEmployee" type="button">أضف موظف</button>
+        </div>
+        <div class="card"><h2>الموظفين المسجلين</h2><div id="empList"></div></div>
+      </div>
+
+      <div id="tab-times" hidden>
+        <div class="card"><h2>مواعيد الحضور والانصراف الرسمية</h2><div id="timesList"></div></div>
+        <div class="card">
+          <h2>مواعيد التأخير</h2>
+          <div class="field"><label for="graceInput">فترة السماح بالدقائق</label>
+            <input id="graceInput" type="number" min="0" max="240" placeholder="مثال: 30"></div>
+          <p class="hint">اللي يسجل بعد ميعاده الرسمي بأكتر من فترة السماح يظهر في التأخيرات «ربع يوم».</p>
+          <button class="btn3d btn-green btn-block" id="saveGrace" type="button">حفظ</button>
+        </div>
+      </div>
+
+      <div id="tab-location" hidden>
+        <div class="card">
+          <h2>فروع الموظف (اللوكيشن)</h2>
+          <div class="row-flex">
+            <div class="field grow"><label for="locAccount">اختار الحساب</label><select id="locAccount"></select></div>
+            <div class="field"><label>&nbsp;</label><button class="btn3d btn-blue btn-sm" id="addBranchRow" type="button">أضف فرع</button></div>
+          </div>
+          <div id="branchRows"></div>
+          <button class="btn3d btn-green btn-block" id="saveBranches" type="button">حفظ الفروع</button>
+          <p class="hint">الفروع اللي تسجلها هنا هي بس اللي هتظهر للموظف في قائمة تسجيل الحضور والانصراف.</p>
+        </div>
+      </div>
+
+      <div id="tab-general" hidden>
+        <div class="card">
+          <h2>التحكم في التسجيل</h2>
+          <div class="alert alert-green" id="regStatus">التسجيل شغال طبيعي</div>
+          <div class="stack">
+            <button class="btn3d btn-red" id="suspendBtn" type="button">تعليق التسجيل</button>
+            <button class="btn3d btn-green" id="resumeBtn" type="button">تشغيل التسجيل</button>
+          </div>
+          <p class="hint">تعليق التسجيل يعني محدش هيقدر يسجل حضور أو انصراف لحد ما تشغّله تاني.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom" id="bottomNav">
+    <button type="button" data-view="home" class="active"><span class="ic">🏠</span>الرئيسية</button>
+    <button type="button" data-view="register"><span class="ic">🕐</span>تسجيل حضور وانصراف</button>
+    <button type="button" data-view="leaves"><span class="ic">🏖️</span>طلبات الإجازة</button>
+    <button type="button" data-view="settings" id="navSettings"><span class="ic">⚙️</span>الإعدادات</button>
+  </nav>
+</div>
+
+<!-- منبثقة بيانات موظف -->
+<div class="overlay" id="empModal"><div class="sheet">
+  <h2 id="empModalTitle">بيانات الموظف</h2>
+  <div id="empModalBody"></div>
+  <div class="stack"><button class="btn3d btn-grey" type="button" data-close="empModal">إغلاق</button></div>
+</div></div>
+
+<!-- منبثقة أجهزة موظف -->
+<div class="overlay" id="empDevicesModal"><div class="sheet">
+  <h2 id="empDevicesTitle">أجهزة الموظف</h2>
+  <div id="empDevicesBody"></div>
+  <div class="stack"><button class="btn3d btn-grey" type="button" data-close="empDevicesModal">إغلاق</button></div>
+</div></div>
+
+<!-- منبثقة الحضور / الانصراف -->
+<div class="overlay" id="geoModal"><div class="sheet">
+  <h2 id="geoTitle">تسجيل حضور</h2>
+  <div class="time-box">
+    <div class="t" id="geoClock">--:--:--</div>
+    <div class="d" id="geoDate">—</div>
+  </div>
+  <div class="field"><label for="geoBranch">اختار الفرع</label><select id="geoBranch"></select></div>
+  <div class="alert alert-amber" id="geoDistance">جاري تحديد موقعك…</div>
+  <div class="stack" id="geoActions"></div>
+  <div class="stack"><button class="btn3d btn-grey" type="button" id="geoCancel">إلغاء</button></div>
+</div></div>
+
+<!-- منبثقة السجل -->
+<div class="overlay" id="logModal"><div class="sheet">
+  <h2>سجل الحضور والانصراف</h2>
+  <div class="grid2">
+    <div class="field"><label for="logFrom">من تاريخ</label><input id="logFrom" type="date"></div>
+    <div class="field"><label for="logTo">إلى تاريخ</label><input id="logTo" type="date"></div>
+    <div class="field"><label for="logDay">أو يوم معين</label><input id="logDay" type="date"></div>
+    <div class="field"><label for="logEmp">الموظف</label><select id="logEmp"></select></div>
+  </div>
+  <div class="stack" style="margin-bottom:12px">
+    <button class="btn3d btn-blue" id="applyLog" type="button">عرض السجل</button>
+    <button class="btn3d btn-amber" id="exportLogPdf" type="button">تصدير PDF</button>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>التاريخ</th><th>الموظف</th><th>حضور</th><th>انصراف</th><th>تأخير</th><th>غياب / إجازة</th></tr></thead>
+    <tbody id="logTbody"></tbody>
+  </table></div>
+  <div class="stack"><button class="btn3d btn-grey" type="button" data-close="logModal">إغلاق</button></div>
+</div></div>
+
+<div id="printArea"></div>
+<!-- Firebase compat SDK (app + firestore) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   إعدادات Firebase — بدّل القيم اللي تحت دي بإعدادات مشروع
+   Firebase الحقيقي بتاعك (من Firebase Console ← إعدادات المشروع
+   ← تطبيقاتك ← تطبيق الويب). طول ما القيم placeholder التطبيق
+   هيشتغل في وضع تجريبي محلي (localStorage) ويظهر شريط تنبيه.
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyBEOig_iGJFYUefuz3J4MLCBiMEpNF_NjY",
+  authDomain: "soft-rose-attendance.firebaseapp.com",
+  projectId: "soft-rose-attendance",
+  storageBucket: "soft-rose-attendance.firebasestorage.app",
+  messagingSenderId: "298022557245",
+  appId: "1:298022557245:web:0b63ef24d74db8ef973c54"
+};
+const FIREBASE_READY = !Object.values(firebaseConfig).some(v => String(v).includes("YOUR_"));
+
+/* ---------- الحالة وطبقة البيانات ---------- */
+const LS_KEY = "softRoseAttendance_v1";
+const RADIUS_M = 500;
+let db = null;              // Firestore لو الإعدادات حقيقية
+let dataReady = false;
+let state = defaultState();
+let session = null;         // {role:'admin'} أو {role:'employee', empId}
+let currentView = "home";
+let leaveKind = null;       // 'annual' | 'casual' | 'unpaid'
+let logRowsCache = [];
+let adminLeaveRowsCache = [];
+let branchDraft = [];
+let branchDraftAccount = null;
+let serverOffsetMs = 0;       /* فرق ساعة السيرفر عن ساعة الهاتف */
+let serverTimeSynced = false;
+let serverSyncTimer = null;
+
+function defaultState(){
+  return { employees: [], attendance: [], leaves: [], deviceRequests: [],
+           settings: { graceMinutes: 30, registrationSuspended: false, adminBranches: [], adminDevices: [] } };
+}
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 9); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function $(id){ return document.getElementById(id); }
+
+function saveLocal(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function loadLocal(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){ const p = JSON.parse(raw); state = Object.assign(defaultState(), p);
+      state.settings = Object.assign(defaultState().settings, p.settings || {}); }
+  }catch(e){}
+}
+/* كتابة واحدة لكل نوع: Firestore لو مربوط، وإلا localStorage */
+function persistEmployee(emp){
+  if(db) db.collection("employees").doc(emp.id).set(emp).catch(firebaseErr); else saveLocal();
+}
+function persistDeleteEmployee(id){
+  if(db){
+    const batch = db.batch();
+    batch.delete(db.collection("employees").doc(id));
+    state.attendance.filter(a => a.empId === id).forEach(a => batch.delete(db.collection("attendance").doc(a.id)));
+    state.leaves.filter(l => l.empId === id).forEach(l => batch.delete(db.collection("leaves").doc(l.id)));
+    (state.deviceRequests || []).filter(r => r.empId === id).forEach(r => batch.delete(db.collection("deviceRequests").doc(r.id)));
+    batch.commit().catch(firebaseErr);
+  } else saveLocal();
+}
+function withServerTs(obj, field){
+  if(!db || !window.firebase) return obj;
+  const copy = Object.assign({}, obj);
+  copy[field] = firebase.firestore.FieldValue.serverTimestamp();
+  return copy;
+}
+function persistAttendance(rec){
+  /* وقت التسجيل بوقت السيرفر: serverTs من Firestore، وts محسوب بفرق السيرفر */
+  if(db) db.collection("attendance").doc(rec.id).set(withServerTs(rec, "serverTs")).catch(firebaseErr); else saveLocal();
+}
+function persistDeviceRequest(req){
+  if(db) db.collection("deviceRequests").doc(req.id).set(withServerTs(req, "requestedServerTs")).catch(firebaseErr); else saveLocal();
+}
+function persistLeave(leave){
+  if(db) db.collection("leaves").doc(leave.id).set(withServerTs(leave, "requestedServerTs")).catch(firebaseErr); else saveLocal();
+}
+function persistSettings(){
+  if(db) db.collection("settings").doc("main").set(state.settings).catch(firebaseErr); else saveLocal();
+}
+function firebaseErr(e){
+  console.error(e);
+  const b = $("modeBanner"); b.hidden = false;
+  b.textContent = "في مشكلة في الاتصال بـ Firebase: " + (e && e.message ? e.message : e);
+}
+
+function initData(){
+  if(FIREBASE_READY && window.firebase){
+    try{
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+      $("modeBanner").hidden = true;
+      let gotEmployees = false, gotSettings = false;
+      const maybeReady = () => { if(gotEmployees && gotSettings && !dataReady){ dataReady = true; onDataReady(); } };
+      db.collection("employees").onSnapshot(snap => {
+        state.employees = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+        gotEmployees = true; maybeReady(); renderAll();
+      }, firebaseErr);
+      db.collection("attendance").onSnapshot(snap => {
+        state.attendance = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+        renderAll();
+      }, firebaseErr);
+      db.collection("leaves").onSnapshot(snap => {
+        state.leaves = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+        renderAll();
+      }, firebaseErr);
+      db.collection("deviceRequests").onSnapshot(snap => {
+        state.deviceRequests = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+        renderAll();
+      }, firebaseErr);
+      db.collection("settings").doc("main").onSnapshot(doc => {
+        if(doc.exists){
+          state.settings = Object.assign(defaultState().settings, doc.data());
+        } else {
+          db.collection("settings").doc("main").set(state.settings).catch(firebaseErr);
+        }
+        gotSettings = true; maybeReady(); renderAll();
+      }, firebaseErr);
+      $("loginErr").textContent = "جاري الاتصال بـ Firebase…";
+      $("loginBtn").disabled = true;
+      return;
+    }catch(e){ firebaseErr(e); db = null; }
+  }
+  /* وضع تجريبي محلي */
+  $("modeBanner").hidden = false;
+  loadLocal();
+  dataReady = true;
+  onDataReady();
+}
+function onDataReady(){
+  $("loginBtn").disabled = false;
+  if($("loginErr").textContent.includes("Firebase")) $("loginErr").textContent = "";
+  restoreSession();
+  renderAll();
+}
+
+/* ---------- التواريخ والأوقات ---------- */
+const DAYS_AR = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function pad(n){ return String(n).padStart(2, "0"); }
+function dateStr(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function todayStr(){ return dateStr(new Date(getServerNow())); }
+function parseDateStr(s){ const p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function fmtDateAr(s){ if(!s) return "—"; const d = parseDateStr(s);
+  return DAYS_AR[d.getDay()] + " " + d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear(); }
+function fmtTime(ts){ /* ساعة:دقيقة فقط بنظام 12 */
+  if(!ts) return "—"; const d = new Date(ts);
+  let h = d.getHours(); const ap = h >= 12 ? "مساءً" : "صباحاً"; h = h % 12 || 12;
+  return h + ":" + pad(d.getMinutes()) + " " + ap;
+}
+function fmtTimeSec(d){
+  let h = d.getHours(); const ap = h >= 12 ? "مساءً" : "صباحاً"; h = h % 12 || 12;
+  return h + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + " " + ap;
+}
+function minutesOfDay(hhmm){ if(!hhmm) return null; const p = hhmm.split(":").map(Number); return p[0] * 60 + p[1]; }
+
+/* ===== منطق نقي: وقت السيرفر، كشف الموقع المزيف، اعتماد الأجهزة ===== */
+function computeServerOffset(serverMs, sentAtMs, receivedAtMs){
+  return Math.round(serverMs - (sentAtMs + receivedAtMs) / 2);
+}
+function getServerNow(){ return Date.now() + serverOffsetMs; }
+/* مزامنة ساعة البرنامج مع السيرفر: نكتب مستند مؤقت بـ serverTimestamp ونقراه،
+   عند الدخول وكل 5 دقائق، فلو ساعة الهاتف متغيرة التسجيل يفضل بوقت السيرفر */
+async function syncServerTime(){
+  if(!db || !window.firebase) return false;
+  const sentAt = Date.now();
+  try{
+    const ref = db.collection("settings").doc("timeSync");
+    await ref.set({ serverNow: firebase.firestore.FieldValue.serverTimestamp(), clientSentAt: sentAt });
+    const snap = await ref.get({ source: "server" });
+    const receivedAt = Date.now();
+    const ts = snap.exists && snap.data() ? snap.data().serverNow : null;
+    const serverMs = ts && ts.toMillis ? ts.toMillis() : (ts && ts.seconds ? ts.seconds * 1000 : null);
+    if(serverMs){
+      serverOffsetMs = computeServerOffset(serverMs, sentAt, receivedAt);
+      serverTimeSynced = true;
+      tickClocks(); renderAll();
+      return true;
+    }
+  }catch(e){ console.error("syncServerTime", e); }
+  return false;
+}
+/* درجة اشتباه الموقع المزيف من إشارات الويب المتاحة.
+   readings: [{lat,lng,accuracy,ts}] من الأقدم للأحدث.
+   level: ok | suspicious (يتسجل ويتعلم ⚠) | blocked (يتمنع) */
+function assessLocation(readings, nowMs){
+  const reasons = [];
+  let score = 0;
+  if(!readings || !readings.length) return { score: 0, level: "ok", reasons: reasons };
+  const last = readings[readings.length - 1];
+  const now = nowMs || Date.now();
+  if(last.accuracy != null && last.accuracy <= 0){
+    score += 100; reasons.push("دقة الموقع صفر، وده مش بيحصل من GPS حقيقي");
+  } else if(last.accuracy != null && last.accuracy < 1){
+    score += 50; reasons.push("دقة موقع أقل من متر، غير واقعية من هاتف");
+  }
+  if(readings.length >= 3){
+    const last3 = readings.slice(-3);
+    const sameCoords = last3.every(r => r.lat === last3[0].lat && r.lng === last3[0].lng);
+    const sameAcc = last3.every(r => r.accuracy === last3[0].accuracy);
+    if(sameCoords && sameAcc){
+      score += 40; reasons.push("الإحداثيات والدقة ثابتة بالحرف عبر قراءات متتالية");
+    }
+  }
+  if(readings.length >= 2){
+    const prev = readings[readings.length - 2];
+    const dist = haversineM(prev.lat, prev.lng, last.lat, last.lng);
+    const dtSec = Math.abs((last.ts || now) - (prev.ts || now)) / 1000;
+    if(dist > 300 && dtSec > 0){
+      const speed = dist / dtSec; /* متر/ثانية */
+      if(speed > 300){ score += 80; reasons.push("قفزة موقع مستحيلة (" + Math.round(dist) + " متر في " + dtSec.toFixed(1) + " ثانية)"); }
+      else if(speed > 55){ score += 50; reasons.push("سرعة تنقل غير واقعية بين قراءتين (" + Math.round(speed * 3.6) + " كم/ساعة)"); }
+    }
+  }
+  if(last.ts){
+    const age = now - last.ts;
+    if(age > 5 * 60 * 1000){ score += 60; reasons.push("قراءة الموقع قديمة جداً"); }
+    else if(age > 60 * 1000){ score += 40; reasons.push("قراءة الموقع قديمة"); }
+    else if(age < -60 * 1000){ score += 40; reasons.push("وقت قراءة الموقع في المستقبل"); }
+  }
+  const level = score >= 80 ? "blocked" : (score >= 40 ? "suspicious" : "ok");
+  return { score: score, level: level, reasons: reasons };
+}
+function simpleHash(str){
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for(let i = 0; i < str.length; i++){
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+}
+function deviceTypeLabel(ua){
+  ua = ua || "";
+  let os = "جهاز غير معروف";
+  if(/Android/i.test(ua)) os = "أندرويد";
+  else if(/iPhone/i.test(ua)) os = "آيفون";
+  else if(/iPad/i.test(ua)) os = "آيباد";
+  else if(/Windows/i.test(ua)) os = "ويندوز";
+  else if(/Macintosh|Mac OS/i.test(ua)) os = "ماك";
+  else if(/Linux/i.test(ua)) os = "لينكس";
+  let browser = "متصفح";
+  if(/Edg\//i.test(ua)) browser = "Edge";
+  else if(/SamsungBrowser/i.test(ua)) browser = "Samsung Internet";
+  else if(/Firefox\//i.test(ua)) browser = "Firefox";
+  else if(/Chrome\//i.test(ua) || /CriOS/i.test(ua)) browser = "Chrome";
+  else if(/Safari\//i.test(ua)) browser = "Safari";
+  return os + " — " + browser;
+}
+function isAdminDevice(deviceId, adminDevices){
+  return (adminDevices || []).some(d => d.deviceId === deviceId);
+}
+function isDeviceApprovedFor(emp, deviceId){
+  return !!(emp && (emp.devices || []).some(d => d.deviceId === deviceId));
+}
+/* الموظف يعدي لو جهازه معتمد، أو الجهاز ده جهاز مدير معتمد (المدير يدخل أي حساب) */
+function canEmployeeUseDevice(emp, deviceId, adminDevices){
+  return isDeviceApprovedFor(emp, deviceId) || isAdminDevice(deviceId, adminDevices);
+}
+function deviceStatusForEmployee(emp, requests){
+  if(emp && (emp.devices || []).length) return "approved";
+  if((requests || []).some(r => emp && r.empId === emp.id && r.status === "pending")) return "pending";
+  return "none";
+}
+
+/* ---------- المستخدم الحالي ---------- */
+function isAdmin(){ return session && session.role === "admin"; }
+function myEmployee(){ return session && session.empId ? state.employees.find(e => e.id === session.empId) : null; }
+function myId(){ return isAdmin() ? "admin" : (session ? session.empId : null); }
+function myName(){ return isAdmin() ? "المدير (admin)" : (myEmployee() ? myEmployee().name : ""); }
+function myBranches(){
+  if(isAdmin()) return state.settings.adminBranches || [];
+  const e = myEmployee(); return e ? (e.branches || []) : [];
+}
+/* بصمة الهاتف الحالي */
+const DEVICE_ID_KEY = "softRoseDeviceId_v1";
+function getDeviceId(){
+  try{
+    let id = localStorage.getItem(DEVICE_ID_KEY);
+    if(!id){ id = "dev-" + uid() + uid(); localStorage.setItem(DEVICE_ID_KEY, id); }
+    return id;
+  }catch(e){ return "dev-unknown"; }
+}
+function deviceFingerprint(){
+  const tz = (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || "";
+  const parts = [navigator.userAgent || "", screen.width + "x" + screen.height,
+    screen.colorDepth || "", tz, navigator.language || "",
+    (navigator.languages || []).join(","), navigator.platform || "",
+    navigator.maxTouchPoints || 0, navigator.hardwareConcurrency || ""];
+  return simpleHash(parts.join("|"));
+}
+function currentDevice(){
+  return { deviceId: getDeviceId(), fingerprint: deviceFingerprint(),
+           type: deviceTypeLabel(navigator.userAgent || "") };
+}
+function empName(id){
+  if(id === "admin") return "المدير (admin)";
+  const e = state.employees.find(x => x.id === id); return e ? e.name : "موظف محذوف";
+}
+
+/* ---------- ملخص يوم موظف ---------- */
+const TYPE_LABELS = { in:"تسجيل حضور", in_other:"تسجيل حضور آخر", break_out:"خروج بريك",
+  break_in:"رجوع بريك", out_between:"انصراف بين الفروع", out_final:"انصراف آخر اليوم" };
+function dayRecords(empId, ds){
+  return state.attendance.filter(a => a.empId === empId && a.date === ds)
+    .sort((a, b) => a.ts - b.ts);
+}
+function approvedLeaveOn(empId, ds){
+  return state.leaves.find(l => l.empId === empId && l.status === "approved" &&
+    ds >= l.startDate && ds <= dateStr(new Date(parseDateStr(l.startDate).getTime() + (l.days - 1) * 864e5)));
+}
+function summarize(emp, ds){
+  const recs = dayRecords(emp.id, ds);
+  const firstIn = recs.find(r => r.type === "in" || r.type === "in_other") || null;
+  const outs = recs.filter(r => r.type === "out_final" || r.type === "out_between");
+  const lastOut = outs.length ? outs[outs.length - 1] : null;
+  let delayText = "—", delayClass = "b-grey";
+  if(firstIn && emp.officialIn){
+    const d = new Date(firstIn.ts);
+    const late = (d.getHours() * 60 + d.getMinutes()) - minutesOfDay(emp.officialIn);
+    if(late > state.settings.graceMinutes){ delayText = "ربع يوم (تأخير " + late + " دقيقة)"; delayClass = "b-red"; }
+    else if(late > 0){ delayText = "تأخير " + late + " دقيقة"; delayClass = "b-amber"; }
+    else { delayText = "في الميعاد"; delayClass = "b-green"; }
+  }
+  let absenceText, absenceClass;
+  const dow = parseDateStr(ds).getDay();
+  if(firstIn){ absenceText = "حاضر"; absenceClass = "b-green"; }
+  else if(approvedLeaveOn(emp.id, ds)){ absenceText = "إجازة"; absenceClass = "b-blue"; }
+  else if(Number(emp.weeklyOff) === dow){ absenceText = "إجازة أسبوعية"; absenceClass = "b-blue"; }
+  else { absenceText = "غائب"; absenceClass = "b-red"; }
+  const suspicious = recs.some(r => r.locationSuspicious);
+  return { recs, firstIn, lastOut, delayText, delayClass, absenceText, absenceClass, suspicious };
+}
+
+/* ---------- تسجيل الدخول والخروج ---------- */
+function requestLocation(){
+  if(navigator.geolocation)
+    navigator.geolocation.getCurrentPosition(function(){}, function(){},
+      { enableHighAccuracy: true, timeout: 8000 });
+}
+function doLogin(sess){
+  session = sess;
+  try{ sessionStorage.setItem("softRoseSession", JSON.stringify(sess)); }catch(e){}
+  $("loginView").style.display = "none";
+  $("appView").hidden = false;
+  requestLocation();
+  syncServerTime();
+  if(serverSyncTimer) clearInterval(serverSyncTimer);
+  serverSyncTimer = setInterval(syncServerTime, 5 * 60 * 1000);
+  touchDeviceLastSeen();
+  switchView("home");
+  renderAll();
+  resetChat();
+}
+function doLogout(){
+  session = null;
+  if(serverSyncTimer){ clearInterval(serverSyncTimer); serverSyncTimer = null; }
+  $("deviceGateView").hidden = true;
+  try{ sessionStorage.removeItem("softRoseSession"); }catch(e){}
+  stopGeoWatch();
+  $("appView").hidden = true;
+  $("loginView").style.display = "";
+  $("loginPass").value = "";
+}
+function restoreSession(){
+  if(session) return;
+  try{
+    const raw = sessionStorage.getItem("softRoseSession");
+    if(!raw) return;
+    const sess = JSON.parse(raw);
+    if(sess.role === "admin" || state.employees.some(e => e.id === sess.empId)) doLogin(sess);
+  }catch(e){}
+}
+$("loginForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  if(!dataReady){ $("loginErr").textContent = "استنى ثانية، البيانات لسه بتحمل…"; return; }
+  const u = $("loginUser").value.trim(), p = $("loginPass").value;
+  if(u === "admin" && p === "admin"){ $("loginErr").textContent = ""; doLogin({role: "admin"}); return; }
+  const emp = state.employees.find(e => e.name === u && e.password === p);
+  if(emp){ $("loginErr").textContent = ""; doLogin({role: "employee", empId: emp.id}); }
+  else $("loginErr").textContent = "اسم المستخدم أو الباسورد غلط، حاول تاني.";
+});
+$("logoutBtn").addEventListener("click", doLogout);
+
+/* ---------- التنقل ---------- */
+function switchView(v){
+  if(v === "settings" && !isAdmin()) v = "home";
+  currentView = v;
+  ["home","register","leaves","settings"].forEach(x => { $("view-" + x).hidden = x !== v; });
+  document.querySelectorAll("#bottomNav button").forEach(b =>
+    b.classList.toggle("active", b.dataset.view === v));
+  if(v === "settings") renderSettings();
+  renderAll();
+}
+document.querySelectorAll("#bottomNav button").forEach(b =>
+  b.addEventListener("click", () => switchView(b.dataset.view)));
+document.querySelectorAll("[data-close]").forEach(b =>
+  b.addEventListener("click", () => $(b.dataset.close).classList.remove("open")));
+
+/* ---------- عرض الرئيسية وجدول التسجيل ---------- */
+function renderHome(){
+  const q = ($("homeSearch").value || "").trim();
+  const ds = todayStr();
+  const rows = state.employees.filter(e => !q || e.name.includes(q)).map(e => {
+    const s = summarize(e, ds);
+    return '<tr class="emp-row" data-emp="' + e.id + '"><td><b>' + esc(e.name) + "</b>" +
+      (s.suspicious ? ' <span title="تسجيل بموقع مشتبه فيه">⚠</span>' : "") + "</td>" +
+      "<td>" + (s.firstIn ? fmtTime(s.firstIn.ts) : "—") + "</td>" +
+      "<td>" + (s.lastOut ? fmtTime(s.lastOut.ts) : "—") + "</td>" +
+      '<td><span class="badge ' + s.delayClass + '">' + esc(s.delayText) + "</span></td>" +
+      '<td><span class="badge ' + s.absenceClass + '">' + esc(s.absenceText) + "</span></td></tr>";
+  });
+  $("homeTbody").innerHTML = rows.length ? rows.join("") :
+    '<tr><td colspan="5" class="empty">' +
+    (state.employees.length ? "مفيش موظف بالاسم ده." : "لسه مفيش موظفين، الأدمن يضيفهم من الإعدادات ← الحسابات.") +
+    "</td></tr>";
+  document.querySelectorAll("#homeTbody .emp-row").forEach(tr =>
+    tr.addEventListener("click", () => openEmpModal(tr.dataset.emp)));
+}
+$("homeSearch").addEventListener("input", renderHome);
+
+function renderRegister(){
+  $("suspendedBanner").hidden = !state.settings.registrationSuspended;
+  const ds = todayStr(), dow = new Date(getServerNow()).getDay();
+  const rows = state.employees.map(e => {
+    const s = summarize(e, ds);
+    const weekly = Number(e.weeklyOff) >= 0 ? DAYS_AR[Number(e.weeklyOff)] : "مفيش";
+    const weeklyCell = Number(e.weeklyOff) === dow
+      ? '<span class="badge b-blue">النهاردة (' + weekly + ")</span>" : esc(weekly);
+    return "<tr><td><b>" + esc(e.name) + "</b>" +
+      (s.suspicious ? ' <span title="تسجيل بموقع مشتبه فيه">⚠</span>' : "") + "</td>" +
+      "<td>" + (s.firstIn ? fmtTime(s.firstIn.ts) : "—") + "</td>" +
+      "<td>" + (s.lastOut ? fmtTime(s.lastOut.ts) : "—") + "</td>" +
+      '<td><span class="badge ' + s.delayClass + '">' + esc(s.delayText) + "</span></td>" +
+      "<td>" + weeklyCell + "</td></tr>";
+  });
+  $("regTbody").innerHTML = rows.length ? rows.join("") :
+    '<tr><td colspan="5" class="empty">لسه مفيش موظفين مسجلين.</td></tr>';
+}
+
+function openEmpModal(empId){
+  const emp = state.employees.find(e => e.id === empId);
+  if(!emp) return;
+  const s = summarize(emp, todayStr());
+  $("empModalTitle").textContent = emp.name + " — النهاردة";
+  let html = "";
+  if(!s.recs.length){
+    html = '<div class="empty">الموظف ده لسه مسجلش أي حاجة النهاردة (' + esc(s.absenceText) + ").</div>";
+  } else {
+    const inRec = s.recs.find(r => r.type === "in" || r.type === "in_other");
+    const outRecs = s.recs.filter(r => r.type === "out_final" || r.type === "out_between");
+    const outRec = outRecs.length ? outRecs[outRecs.length - 1] : null;
+    html += '<div class="event-line"><span>فرع تسجيل الحضور</span><b>' +
+      (inRec ? esc(inRec.branchName) + " — " + fmtTime(inRec.ts) : "لسه مسجلش") + "</b></div>";
+    html += '<div class="event-line"><span>فرع تسجيل الانصراف</span><b>' +
+      (outRec ? esc(outRec.branchName) + " — " + fmtTime(outRec.ts) : "لسه مسجلش") + "</b></div>";
+    html += "<h3 style='margin:14px 0 8px'>كل التسجيلات بينهم</h3>";
+    html += s.recs.map(r => '<div class="event-line"><span>' + esc(TYPE_LABELS[r.type] || r.type) +
+      (r.locationSuspicious ? " ⚠ موقع مشتبه فيه" : "") +
+      "</span><b>" + esc(r.branchName) + "</b><span>" + fmtTime(r.ts) + "</span></div>").join("");
+  }
+  $("empModalBody").innerHTML = html;
+  $("empModal").classList.add("open");
+}
+
+/* ---------- منبثقة الحضور / الانصراف واللوكيشن ---------- */
+let geoMode = "in";           // 'in' أو 'out'
+let geoWatchId = null;
+let geoPos = null;            // {lat, lng, accuracy, ts}
+let geoError = null;
+let geoHistory = [];          // قراءات الموقع لكشف الفيك لوكيشن
+let geoAssessment = { score: 0, level: "ok", reasons: [] };
+
+function haversineM(lat1, lng1, lat2, lng2){
+  const R = 6371000, toRad = d => d * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1), dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return Math.round(2 * R * Math.asin(Math.sqrt(a)));
+}
+function selectedBranch(){
+  const id = $("geoBranch").value;
+  return myBranches().find(b => b.id === id) || null;
+}
+function updateGeoState(){
+  const box = $("geoDistance");
+  const branch = selectedBranch();
+  let canRegister = false;
+  if(state.settings.registrationSuspended){
+    box.className = "alert alert-red";
+    box.textContent = "التسجيل متعلّق حالياً من الإدارة، مش هتقدر تسجل دلوقتي.";
+  } else if(!branch){
+    box.className = "alert alert-amber";
+    box.textContent = "مفيش فروع مسجلة لحسابك، كلم الأدمن يضيفلك فرع من الإعدادات ← اللوكيشن.";
+  } else if(geoError){
+    box.className = "alert alert-red";
+    box.textContent = "مش قادرين نحدد موقعك، فعّل صلاحية اللوكيشن للمتصفح وحاول تاني.";
+  } else if(!geoPos){
+    box.className = "alert alert-amber";
+    box.textContent = "جاري تحديد موقعك…";
+  } else if(geoAssessment.level === "blocked"){
+    box.className = "alert alert-red";
+    box.textContent = "🚫 تم اكتشاف موقع غير حقيقي، اقفل برامج الفيك لوكيشن وحاول تاني.";
+  } else {
+    const dist = haversineM(geoPos.lat, geoPos.lng, Number(branch.lat), Number(branch.lng));
+    if(dist <= RADIUS_M){
+      canRegister = true;
+      if(geoAssessment.level === "suspicious"){
+        box.className = "alert alert-amber";
+        box.textContent = "⚠️ يمكنك التسجيل الآن — أنت على بُعد " + dist + " متر من فرع " + branch.name +
+          "، بس قراءة الموقع مشتبه فيها وهتتعلم للإدارة.";
+      } else {
+        box.className = "alert alert-green";
+        box.textContent = "✅ يمكنك التسجيل الآن — أنت على بُعد " + dist + " متر من فرع " + branch.name + ".";
+      }
+    } else {
+      box.className = "alert alert-red";
+      box.textContent = "🚫 أنت خارج إطار الفرع — المسافة لفرع " + branch.name + " هي " + dist +
+        " متر، ولازم تكون داخل " + RADIUS_M + " متر عشان تسجل.";
+    }
+  }
+  document.querySelectorAll("#geoActions .btn3d").forEach(b => { b.disabled = !canRegister; });
+}
+function startGeoWatch(){
+  stopGeoWatch();
+  geoPos = null; geoError = null;
+  if(!navigator.geolocation){ geoError = "no-geo"; updateGeoState(); return; }
+  geoHistory = []; geoAssessment = { score: 0, level: "ok", reasons: [] };
+  geoWatchId = navigator.geolocation.watchPosition(
+    pos => {
+      geoPos = { lat: pos.coords.latitude, lng: pos.coords.longitude,
+                 accuracy: pos.coords.accuracy, ts: pos.timestamp };
+      geoHistory.push(geoPos);
+      if(geoHistory.length > 10) geoHistory.shift();
+      geoAssessment = assessLocation(geoHistory, Date.now());
+      geoError = null; updateGeoState();
+    },
+    err => { geoError = err; updateGeoState(); },
+    { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 });
+}
+function stopGeoWatch(){
+  if(geoWatchId !== null && navigator.geolocation) navigator.geolocation.clearWatch(geoWatchId);
+  geoWatchId = null;
+}
+function openGeoModal(mode){
+  geoMode = mode;
+  $("geoTitle").textContent = mode === "in" ? "تسجيل حضور" : "تسجيل انصراف";
+  const branches = myBranches();
+  $("geoBranch").innerHTML = branches.length
+    ? branches.map(b => '<option value="' + b.id + '">' + esc(b.name) + "</option>").join("")
+    : '<option value="">مفيش فروع مسجلة لحسابك</option>';
+  const actions = mode === "in"
+    ? [["in", "تسجيل حضور", "btn-green"], ["break_out", "خروج بريك", "btn-amber"],
+       ["break_in", "رجوع بريك", "btn-blue"], ["in_other", "تسجيل حضور آخر", ""]]
+    : [["out_between", "تسجيل انصراف بين الفروع", "btn-amber"],
+       ["out_final", "تسجيل انصراف آخر اليوم", "btn-blue"]];
+  $("geoActions").innerHTML = actions.map(a =>
+    '<button type="button" class="btn3d ' + a[2] + '" data-type="' + a[0] + '" disabled>' + a[1] + "</button>").join("");
+  document.querySelectorAll("#geoActions .btn3d").forEach(b =>
+    b.addEventListener("click", () => registerAttendance(b.dataset.type)));
+  $("geoModal").classList.add("open");
+  startGeoWatch();
+  updateGeoState();
+  tickClocks();
+}
+function closeGeoModal(){ $("geoModal").classList.remove("open"); stopGeoWatch(); }
+$("openCheckin").addEventListener("click", () => openGeoModal("in"));
+$("openCheckout").addEventListener("click", () => openGeoModal("out"));
+$("geoCancel").addEventListener("click", closeGeoModal);
+$("geoBranch").addEventListener("change", updateGeoState);
+
+function registerAttendance(type){
+  if(state.settings.registrationSuspended){ alert("التسجيل متعلّق حالياً من الإدارة."); return; }
+  if(!isAdmin() && !canEmployeeUseDevice(myEmployee(), getDeviceId(), state.settings.adminDevices)){
+    alert("الهاتف ده لسه مش معتمد لحسابك، ابعت طلب اعتماد للمدير الأول."); return;
+  }
+  if(geoAssessment.level === "blocked"){
+    alert("تم اكتشاف موقع غير حقيقي، اقفل برامج الفيك لوكيشن وحاول تاني."); return;
+  }
+  const branch = selectedBranch();
+  if(!branch){ alert("اختار فرع الأول."); return; }
+  if(!geoPos){ alert("لسه موقعك متحددش، استنى ثانية."); return; }
+  const dist = haversineM(geoPos.lat, geoPos.lng, Number(branch.lat), Number(branch.lng));
+  if(dist > RADIUS_M){
+    alert("أنت خارج إطار الفرع (" + dist + " متر)، التسجيل ممنوع بره " + RADIUS_M + " متر.");
+    return;
+  }
+  const ds = todayStr();
+  const mine = dayRecords(myId(), ds);
+  const hasIn = mine.some(r => r.type === "in" || r.type === "in_other");
+  if(type === "in" && hasIn){ alert("أنت مسجل حضور النهاردة أصلاً، لو رايح فرع تاني استخدم «تسجيل حضور آخر»."); return; }
+  if((type === "break_out" || type === "break_in" || type === "in_other" ||
+      type === "out_between" || type === "out_final") && !hasIn){
+    alert("لازم تسجل حضور الأول قبل الخطوة دي."); return;
+  }
+  const rec = { id: uid(), empId: myId(), date: ds, type: type,
+    branchId: branch.id, branchName: branch.name, ts: getServerNow(),
+    timeSource: db ? "server" : "device",
+    lat: geoPos.lat, lng: geoPos.lng, distanceM: dist,
+    accuracy: geoPos.accuracy == null ? null : Math.round(geoPos.accuracy),
+    locationSuspicious: geoAssessment.level === "suspicious",
+    locationScore: geoAssessment.score, locationReasons: geoAssessment.reasons,
+    deviceId: getDeviceId(), deviceType: currentDevice().type };
+  state.attendance.push(rec);
+  persistAttendance(rec);
+  closeGeoModal();
+  renderAll();
+  alert("تمام ✅ اتسجل " + TYPE_LABELS[type] + " في فرع " + branch.name + " الساعة " + fmtTime(rec.ts) + ".");
+}
+
+/* ---------- السجل وتصدير PDF ---------- */
+function printTable(title, headers, rows){
+  const now = new Date(getServerNow());
+  $("printArea").innerHTML = "<h1>🌹 سوفت روز — " + esc(title) + "</h1>" +
+    '<div class="pdate">اتطبع يوم ' + fmtDateAr(todayStr()) + " الساعة " + fmtTime(now.getTime()) + "</div>" +
+    "<table><thead><tr>" + headers.map(h => "<th>" + esc(h) + "</th>").join("") + "</tr></thead><tbody>" +
+    (rows.length ? rows.map(r => "<tr>" + r.map(c => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("")
+                 : '<tr><td colspan="' + headers.length + '">مفيش بيانات</td></tr>') +
+    "</tbody></table>";
+  window.print();
+}
+function openLog(){
+  const ds = todayStr();
+  if(!$("logFrom").value) $("logFrom").value = ds;
+  if(!$("logTo").value) $("logTo").value = ds;
+  const sel = $("logEmp");
+  if(isAdmin()){
+    sel.innerHTML = '<option value="">كل الموظفين</option>' +
+      state.employees.map(e => '<option value="' + e.id + '">' + esc(e.name) + "</option>").join("");
+  } else {
+    sel.innerHTML = '<option value="' + myId() + '">' + esc(myName()) + "</option>";
+  }
+  $("logModal").classList.add("open");
+  applyLog();
+}
+function applyLog(){
+  let from = $("logFrom").value, to = $("logTo").value;
+  const day = $("logDay").value;
+  if(day){ from = day; to = day; }
+  if(!from || !to){ alert("حدد التاريخ الأول."); return; }
+  if(from > to){ const t = from; from = to; to = t; }
+  const empFilter = $("logEmp").value;
+  const emps = state.employees.filter(e => !empFilter || e.id === empFilter);
+  logRowsCache = [];
+  let d = parseDateStr(from);
+  const end = parseDateStr(to);
+  let guard = 0;
+  while(d <= end && guard < 366){
+    const ds = dateStr(d);
+    emps.forEach(e => {
+      const s = summarize(e, ds);
+      logRowsCache.push([fmtDateAr(ds), e.name + (s.suspicious ? " ⚠" : ""),
+        s.firstIn ? fmtTime(s.firstIn.ts) : "—",
+        s.lastOut ? fmtTime(s.lastOut.ts) : "—",
+        s.delayText, s.absenceText]);
+    });
+    d = new Date(d.getTime() + 864e5); guard++;
+  }
+  if(logRowsCache.length > 800) logRowsCache = logRowsCache.slice(0, 800);
+  $("logTbody").innerHTML = logRowsCache.length
+    ? logRowsCache.map(r => "<tr>" + r.map(c => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("")
+    : '<tr><td colspan="6" class="empty">مفيش بيانات في الفترة دي.</td></tr>';
+}
+$("openLog").addEventListener("click", openLog);
+$("applyLog").addEventListener("click", applyLog);
+$("exportLogPdf").addEventListener("click", function(){
+  applyLog();
+  const empSel = $("logEmp");
+  const who = empSel.value ? " — " + empSel.options[empSel.selectedIndex].text : "";
+  printTable("سجل الحضور والانصراف" + who,
+    ["التاريخ","الموظف","حضور","انصراف","تأخير","غياب / إجازة"], logRowsCache);
+});
+
+/* ---------- طلبات الإجازة (شات بوت) ---------- */
+const LEAVE_KIND_LABELS = { annual: "إجازة سنوية", casual: "إجازة عارضة", unpaid: "إجازة بإذن" };
+const LEAVE_STATUS = { pending: ["معلق", "b-amber"], approved: ["مقبولة", "b-green"], rejected: ["مرفوضة", "b-red"] };
+function addMsg(text, who){
+  const div = document.createElement("div");
+  div.className = "msg " + (who || "bot");
+  div.textContent = text;
+  $("chatBox").appendChild(div);
+  $("chatBox").scrollTop = $("chatBox").scrollHeight;
+}
+function resetChat(){
+  $("chatBox").innerHTML = "";
+  $("leaveForm").hidden = true;
+  leaveKind = null;
+  if(isAdmin()){
+    addMsg("أهلاً يا مدير 🌹 دي شاشة طلبات الإجازة، طلبات كل الموظفين تحت وتقدر توافق أو ترفض وتصدّر PDF.");
+  } else {
+    const e = myEmployee();
+    addMsg("أهلاً " + (e ? e.name : "") + " 🌹 عايز تطلب إجازة؟ اختار نوعها من الزرارين اللي تحت.");
+  }
+}
+function renderLeaves(){
+  const e = myEmployee();
+  $("leaveEmpName").textContent = myName();
+  $("balAnnual").textContent = e ? e.annualBalance : "—";
+  $("balCasual").textContent = e ? e.casualBalance : "—";
+  /* طلبات الموظف ده بس */
+  const mine = isAdmin() ? [] :
+    state.leaves.filter(l => l.empId === myId()).sort((a, b) => b.requestedAt - a.requestedAt);
+  $("myLeaves").innerHTML = isAdmin()
+    ? '<div class="empty">أنت داخل كمدير، طلبات الموظفين كلها في القسم اللي تحت.</div>'
+    : (mine.length ? mine.map(leaveStrip).join("")
+                   : '<div class="empty">لسه مقدمتش أي طلب إجازة.</div>');
+  /* قسم الأدمن */
+  $("adminLeavesCard").hidden = !isAdmin();
+  if(isAdmin()) renderAdminLeaves();
+}
+function leaveStrip(l){
+  const st = LEAVE_STATUS[l.status] || [l.status, "b-grey"];
+  return '<div class="leave-strip"><div class="row"><b>' + esc(LEAVE_KIND_LABELS[l.kind] || l.kind) +
+    " — " + esc(l.reason) + '</b><span class="badge ' + st[1] + '">' + st[0] + "</span></div>" +
+    '<div class="row"><span>تاريخ الإجازة: ' + fmtDateAr(l.startDate) + "</span><span>عدد الأيام: " + l.days + "</span></div>" +
+    '<div class="row"><span class="hint">تاريخ طلب الإجازة: ' + fmtDateAr(dateStr(new Date(l.requestedAt))) +
+    " " + fmtTime(l.requestedAt) + "</span>" +
+    (l.deductedFrom ? '<span class="hint">' + esc(l.deductedFrom) + "</span>" : "") + "</div></div>";
+}
+function startLeave(kind){
+  if(isAdmin()){ addMsg("أنت المدير، طلبات الإجازة بيقدمها الموظفين من حساباتهم."); return; }
+  leaveKind = kind;
+  addMsg(LEAVE_KIND_LABELS[kind], "me");
+  addMsg("تمام، اختار اليوم وعدد الأيام ونوع الإجازة، وبعدين دوس «أرسل الطلب للمدير».");
+  $("leaveForm").hidden = false;
+  if(!$("leaveDate").value) $("leaveDate").value = todayStr();
+  updateLeaveBalanceHint();
+}
+function updateLeaveBalanceHint(){
+  const e = myEmployee(); if(!e) return;
+  const total = Number(e.annualBalance || 0) + Number(e.casualBalance || 0);
+  const noBalance = total <= 0 && leaveKind !== "unpaid";
+  $("noBalanceMsg").hidden = !noBalance;
+  $("unpaidBtn").hidden = !noBalance;
+}
+$("askAnnual").addEventListener("click", () => startLeave("annual"));
+$("askCasual").addEventListener("click", () => startLeave("casual"));
+$("cancelLeave").addEventListener("click", function(){
+  $("leaveForm").hidden = true; leaveKind = null; addMsg("تمام، اتلغى الطلب.");
+});
+$("unpaidBtn").addEventListener("click", function(){
+  leaveKind = "unpaid";
+  addMsg("إجازة بإذن (خصم من الراتب)", "me");
+  addMsg("تمام، هتتبعت كإجازة بإذن وتتخصم من الراتب لو المدير وافق. دوس «أرسل الطلب للمدير».");
+  updateLeaveBalanceHint();
+});
+$("sendLeave").addEventListener("click", function(){
+  if(isAdmin() || !leaveKind) return;
+  const startDate = $("leaveDate").value;
+  const days = Math.max(1, Number($("leaveDays").value) || 1);
+  const reason = $("leaveReason").value;
+  if(!startDate){ alert("اختار يوم الإجازة الأول."); return; }
+  const leave = { id: uid(), empId: myId(), kind: leaveKind, reason: reason,
+    startDate: startDate, days: days, requestedAt: getServerNow(),
+    status: "pending", deductedFrom: "" };
+  state.leaves.push(leave);
+  persistLeave(leave);
+  addMsg("اتطلبت " + LEAVE_KIND_LABELS[leaveKind] + " (" + reason + ") من " +
+    fmtDateAr(startDate) + " لمدة " + days + " يوم.", "me");
+  addMsg("وصل طلبك للمدير ✅ حالته دلوقتي «معلق» وهتلاقيها تحت، وأول ما يوافق أو يرفض هتتحدث هنا لحظياً.");
+  $("leaveForm").hidden = true; leaveKind = null;
+  renderAll();
+});
+
+/* خصم الرصيد عند الموافقة (مرة واحدة بس) */
+function deductBalance(emp, leave){
+  let remaining = leave.days, fromAnnual = 0, fromCasual = 0;
+  const annualFirst = leave.kind === "annual" || leave.reason === "امتحانات" || leave.reason === "مرضي";
+  if(leave.kind !== "unpaid"){
+    if(annualFirst){
+      fromAnnual = Math.min(remaining, Number(emp.annualBalance || 0)); remaining -= fromAnnual;
+      fromCasual = Math.min(remaining, Number(emp.casualBalance || 0)); remaining -= fromCasual;
+    } else { /* عارضة */
+      fromCasual = Math.min(remaining, Number(emp.casualBalance || 0)); remaining -= fromCasual;
+    }
+  }
+  emp.annualBalance = Number(emp.annualBalance || 0) - fromAnnual;
+  emp.casualBalance = Number(emp.casualBalance || 0) - fromCasual;
+  const parts = [];
+  if(fromAnnual) parts.push("اتخصم " + fromAnnual + " يوم من السنوية");
+  if(fromCasual) parts.push("اتخصم " + fromCasual + " يوم من العارضة");
+  if(remaining > 0) parts.push(remaining + " يوم خصم من الراتب (إجازة بإذن)");
+  return parts.join("، ") || "من غير خصم رصيد";
+}
+function renderAdminLeaves(){
+  const q = ($("adminLeaveSearch").value || "").trim();
+  const from = $("adminLeaveFrom").value, to = $("adminLeaveTo").value;
+  const list = state.leaves
+    .filter(l => !q || empName(l.empId).includes(q))
+    .filter(l => !from || l.startDate >= from)
+    .filter(l => !to || l.startDate <= to)
+    .sort((a, b) => b.requestedAt - a.requestedAt);
+  adminLeaveRowsCache = list.map(l => [empName(l.empId), LEAVE_KIND_LABELS[l.kind] || l.kind, l.reason,
+    fmtDateAr(l.startDate), String(l.days), fmtDateAr(dateStr(new Date(l.requestedAt))),
+    (LEAVE_STATUS[l.status] || [l.status])[0], l.deductedFrom || "—"]);
+  $("adminLeaves").innerHTML = list.length ? list.map(l => {
+    const st = LEAVE_STATUS[l.status] || [l.status, "b-grey"];
+    let html = '<div class="leave-strip"><div class="row"><b>' + esc(empName(l.empId)) + " — " +
+      esc(LEAVE_KIND_LABELS[l.kind] || l.kind) + " (" + esc(l.reason) + ')</b>' +
+      '<span class="badge ' + st[1] + '">' + st[0] + "</span></div>" +
+      '<div class="row"><span>تاريخ الإجازة: ' + fmtDateAr(l.startDate) + "</span><span>عدد الأيام: " + l.days + "</span></div>" +
+      '<div class="row"><span class="hint">تاريخ الطلب: ' + fmtDateAr(dateStr(new Date(l.requestedAt))) + "</span>" +
+      (l.deductedFrom ? '<span class="hint">' + esc(l.deductedFrom) + "</span>" : "") + "</div>";
+    if(l.status === "pending"){
+      html += '<div class="chat-actions" style="margin-top:9px">' +
+        '<button type="button" class="btn3d btn-green btn-sm" data-approve="' + l.id + '">موافقة</button>' +
+        '<button type="button" class="btn3d btn-red btn-sm" data-reject="' + l.id + '">رفض</button></div>';
+    }
+    return html + "</div>";
+  }).join("") : '<div class="empty">مفيش طلبات إجازة مطابقة.</div>';
+  document.querySelectorAll("[data-approve]").forEach(b =>
+    b.addEventListener("click", () => decideLeave(b.dataset.approve, true)));
+  document.querySelectorAll("[data-reject]").forEach(b =>
+    b.addEventListener("click", () => decideLeave(b.dataset.reject, false)));
+}
+function decideLeave(id, approve){
+  const leave = state.leaves.find(l => l.id === id);
+  if(!leave || leave.status !== "pending") return;   /* الخصم مرة واحدة بس */
+  if(approve){
+    const emp = state.employees.find(e => e.id === leave.empId);
+    if(emp){ leave.deductedFrom = deductBalance(emp, leave); persistEmployee(emp); }
+    leave.status = "approved";
+  } else {
+    leave.status = "rejected";
+  }
+  persistLeave(leave);
+  renderAll();
+}
+["adminLeaveSearch","adminLeaveFrom","adminLeaveTo"].forEach(id =>
+  $(id).addEventListener("input", renderAdminLeaves));
+$("exportLeavesPdf").addEventListener("click", function(){
+  renderAdminLeaves();
+  printTable("طلبات الإجازة",
+    ["الموظف","النوع","السبب","تاريخ الإجازة","عدد الأيام","تاريخ الطلب","الحالة","الخصم"],
+    adminLeaveRowsCache);
+});
+
+/* ---------- الإعدادات (أدمن) ---------- */
+document.querySelectorAll("#settingsTabs button").forEach(b =>
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#settingsTabs button").forEach(x =>
+      x.classList.toggle("active", x === b));
+    ["accounts","times","location","general"].forEach(t =>
+      { $("tab-" + t).hidden = t !== b.dataset.tab; });
+    renderSettings();
+  }));
+
+$("addEmployee").addEventListener("click", function(){
+  const name = $("newName").value.trim(), pass = $("newPass").value,
+        code = $("newCode").value.trim();
+  if(!name || !pass || !code){ alert("اكتب اسم الموظف والباسورد وكود الموظف."); return; }
+  if(name === "admin"){ alert("الاسم admin محجوز للمدير."); return; }
+  if(state.employees.some(e => e.name === name)){ alert("في موظف بنفس الاسم أصلاً."); return; }
+  if(state.employees.some(e => e.code === code)){ alert("في موظف بنفس الكود أصلاً."); return; }
+  const emp = { id: uid(), name: name, password: pass, code: code, job: $("newJob").value,
+    annualBalance: Math.max(0, Number($("newAnnual").value) || 0),
+    casualBalance: Math.max(0, Number($("newCasual").value) || 0),
+    weeklyOff: Number($("newWeeklyOff").value),
+    officialIn: $("newIn").value || "10:00", officialOut: $("newOut").value || "18:00",
+    branches: [], devices: [] };
+  state.employees.push(emp);
+  persistEmployee(emp);
+  $("newName").value = ""; $("newPass").value = ""; $("newCode").value = "";
+  branchDraftAccount = null;
+  renderAll(); renderSettings();
+  alert("تمام ✅ اتضاف الموظف " + name + ". متنساش تسجله فروع من خانة اللوكيشن.");
+});
+
+function renderSettings(){
+  if(!isAdmin()) return;
+  renderDeviceRequests();
+  /* الحسابات */
+  $("empList").innerHTML = state.employees.length ? state.employees.map(e => {
+    const dst = deviceStatusForEmployee(e, state.deviceRequests);
+    const dbadge = dst === "approved"
+      ? '<span class="badge b-green">📱 جهاز معتمد (' + (e.devices || []).length + ")</span>"
+      : dst === "pending" ? '<span class="badge b-amber">📱 طلب اعتماد معلق</span>'
+      : '<span class="badge b-grey">📱 لا يوجد جهاز</span>';
+    return '<div class="emp-line"><div class="grow" data-emp-details="' + e.id + '" style="cursor:pointer">' +
+    esc(e.code) + " — " + esc(e.name) + " " + dbadge +
+    '<div class="sub">' + esc(e.job) + " | سنوية " + e.annualBalance + " | عارضة " + e.casualBalance +
+    " | إجازة أسبوعية: " + (Number(e.weeklyOff) >= 0 ? DAYS_AR[Number(e.weeklyOff)] : "مفيش") + "</div></div>" +
+    '<button type="button" class="btn3d btn-grey btn-sm" data-devices="' + e.id + '">الأجهزة</button>' +
+    '<button type="button" class="btn3d btn-blue btn-sm" data-pass="' + e.id + '">تغيير باسورد</button>' +
+    '<button type="button" class="btn3d btn-amber btn-sm" data-bal="' + e.id + '">الرصيد</button>' +
+    '<button type="button" class="btn3d btn-red btn-sm" data-del="' + e.id + '">حذف</button></div>';
+  }).join("") : '<div class="empty">لسه مفيش موظفين.</div>';
+  document.querySelectorAll("[data-devices],[data-emp-details]").forEach(b =>
+    b.addEventListener("click", () => openEmpDevices(b.dataset.devices || b.dataset.empDetails)));
+  document.querySelectorAll("[data-pass]").forEach(b => b.addEventListener("click", function(){
+    const emp = state.employees.find(e => e.id === b.dataset.pass); if(!emp) return;
+    const p = prompt("الباسورد الجديد لـ " + emp.name + ":", "");
+    if(p){ emp.password = p; persistEmployee(emp); alert("اتغير باسورد " + emp.name + " ✅"); }
+  }));
+  document.querySelectorAll("[data-bal]").forEach(b => b.addEventListener("click", function(){
+    const emp = state.employees.find(e => e.id === b.dataset.bal); if(!emp) return;
+    const a = prompt("رصيد الإجازة السنوية لـ " + emp.name + " (يوم):", emp.annualBalance);
+    if(a === null) return;
+    const c = prompt("رصيد الإجازة العارضة لـ " + emp.name + " (يوم):", emp.casualBalance);
+    if(c === null) return;
+    emp.annualBalance = Math.max(0, Number(a) || 0);
+    emp.casualBalance = Math.max(0, Number(c) || 0);
+    persistEmployee(emp); renderAll(); renderSettings();
+  }));
+  document.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", function(){
+    const emp = state.employees.find(e => e.id === b.dataset.del); if(!emp) return;
+    if(!confirm("متأكد تحذف " + emp.name + " وكل سجلاته وطلبات إجازته؟")) return;
+    persistDeleteEmployee(emp.id);
+    state.employees = state.employees.filter(e => e.id !== emp.id);
+    state.attendance = state.attendance.filter(a => a.empId !== emp.id);
+    state.leaves = state.leaves.filter(l => l.empId !== emp.id);
+    state.deviceRequests = (state.deviceRequests || []).filter(r => r.empId !== emp.id);
+    if(!db) saveLocal();
+    branchDraftAccount = null;
+    renderAll(); renderSettings();
+  }));
+  /* مواعيد */
+  $("timesList").innerHTML = state.employees.length ? state.employees.map(e =>
+    '<div class="time-line"><div class="nm">' + esc(e.name) + " (" + esc(e.job) + ')</div>' +
+    '<div class="time-grid">' +
+    '<div class="field" style="margin:0"><label>ميعاد الحضور الرسمي</label>' +
+    '<input type="time" id="tin-' + e.id + '" value="' + esc(e.officialIn || "10:00") + '"></div>' +
+    '<div class="field" style="margin:0"><label>ميعاد الانصراف الرسمي</label>' +
+    '<input type="time" id="tout-' + e.id + '" value="' + esc(e.officialOut || "18:00") + '"></div>' +
+    '<button type="button" class="btn3d btn-green btn-sm" data-times="' + e.id + '">اعتماد</button>' +
+    "</div></div>"
+  ).join("") : '<div class="empty">لسه مفيش موظفين.</div>';
+  document.querySelectorAll("[data-times]").forEach(b => b.addEventListener("click", function(){
+    const emp = state.employees.find(e => e.id === b.dataset.times); if(!emp) return;
+    emp.officialIn = $("tin-" + emp.id).value || emp.officialIn;
+    emp.officialOut = $("tout-" + emp.id).value || emp.officialOut;
+    persistEmployee(emp); renderAll();
+    alert("اتعتمدت مواعيد " + emp.name + " ✅");
+  }));
+  if(document.activeElement !== $("graceInput"))
+    $("graceInput").value = state.settings.graceMinutes;
+  /* اللوكيشن */
+  const sel = $("locAccount");
+  const prev = branchDraftAccount || sel.value;
+  sel.innerHTML = '<option value="admin">المدير (admin)</option>' +
+    state.employees.map(e => '<option value="' + e.id + '">' + esc(e.name) + " (" + esc(e.code) + ")</option>").join("");
+  if(prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+  if(branchDraftAccount !== sel.value) loadBranchDraft(sel.value);
+  else renderBranchRows();
+  /* عام */
+  const suspended = state.settings.registrationSuspended;
+  $("regStatus").className = "alert " + (suspended ? "alert-red" : "alert-green");
+  $("regStatus").textContent = suspended
+    ? "التسجيل متعلّق حالياً — محدش يقدر يسجل حضور أو انصراف"
+    : "التسجيل شغال طبيعي للكل";
+}
+$("saveGrace").addEventListener("click", function(){
+  state.settings.graceMinutes = Math.max(0, Number($("graceInput").value) || 0);
+  persistSettings(); renderAll();
+  alert("اتحفظت فترة السماح " + state.settings.graceMinutes + " دقيقة واتطبقت على الكل لحظياً ✅");
+});
+$("suspendBtn").addEventListener("click", function(){
+  state.settings.registrationSuspended = true; persistSettings(); renderAll(); renderSettings();
+});
+$("resumeBtn").addEventListener("click", function(){
+  state.settings.registrationSuspended = false; persistSettings(); renderAll(); renderSettings();
+});
+
+/* فروع اللوكيشن */
+function accountBranches(id){
+  if(id === "admin") return state.settings.adminBranches || [];
+  const e = state.employees.find(x => x.id === id); return e ? (e.branches || []) : [];
+}
+function loadBranchDraft(id){
+  branchDraftAccount = id;
+  branchDraft = JSON.parse(JSON.stringify(accountBranches(id)));
+  if(!branchDraft.length) branchDraft = [{ id: uid(), name: "", lat: "", lng: "" }];
+  renderBranchRows();
+}
+function renderBranchRows(){
+  $("branchRows").innerHTML = branchDraft.map((b, i) =>
+    '<div class="branch-row">' +
+    '<div class="row-flex"><div class="field grow" style="margin:0"><label>اسم الفرع</label>' +
+    '<input data-br-name="' + i + '" value="' + esc(b.name) + '" placeholder="مثال: فرع المعادي"></div>' +
+    '<button type="button" class="btn3d btn-blue btn-sm" data-br-loc="' + i + '">📍 موقعي الحالي</button></div>' +
+    '<div class="grid2" style="margin-top:10px">' +
+    '<div class="field" style="margin:0"><label>خط العرض (Latitude)</label>' +
+    '<input data-br-lat="' + i + '" inputmode="decimal" value="' + esc(b.lat) + '" placeholder="30.0444"></div>' +
+    '<div class="field" style="margin:0"><label>خط الطول (Longitude)</label>' +
+    '<input data-br-lng="' + i + '" inputmode="decimal" value="' + esc(b.lng) + '" placeholder="31.2357"></div></div>' +
+    '<button type="button" class="btn3d btn-red btn-sm" data-br-del="' + i + '" style="margin-top:10px">حذف الفرع ده</button>' +
+    "</div>"
+  ).join("");
+  const sync = () => {
+    branchDraft.forEach((b, i) => {
+      const n = document.querySelector('[data-br-name="' + i + '"]');
+      const la = document.querySelector('[data-br-lat="' + i + '"]');
+      const ln = document.querySelector('[data-br-lng="' + i + '"]');
+      if(n) b.name = n.value; if(la) b.lat = la.value; if(ln) b.lng = ln.value;
+    });
+  };
+  document.querySelectorAll("[data-br-del]").forEach(btn => btn.addEventListener("click", function(){
+    sync(); branchDraft.splice(Number(btn.dataset.brDel), 1);
+    if(!branchDraft.length) branchDraft = [{ id: uid(), name: "", lat: "", lng: "" }];
+    renderBranchRows();
+  }));
+  document.querySelectorAll("[data-br-loc]").forEach(btn => btn.addEventListener("click", function(){
+    if(!navigator.geolocation){ alert("المتصفح ده مش بيدعم اللوكيشن."); return; }
+    btn.disabled = true; btn.textContent = "جاري تحديد الموقع…";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      sync();
+      const i = Number(btn.dataset.brLoc);
+      branchDraft[i].lat = pos.coords.latitude.toFixed(6);
+      branchDraft[i].lng = pos.coords.longitude.toFixed(6);
+      renderBranchRows();
+    }, function(){
+      btn.disabled = false; btn.textContent = "📍 موقعي الحالي";
+      alert("مش قادرين نجيب موقعك، اسمح بصلاحية اللوكيشن وحاول تاني.");
+    }, { enableHighAccuracy: true, timeout: 15000 });
+  }));
+}
+$("locAccount").addEventListener("change", function(){ loadBranchDraft(this.value); });
+$("addBranchRow").addEventListener("click", function(){
+  branchDraft.forEach((b, i) => {
+    const n = document.querySelector('[data-br-name="' + i + '"]');
+    const la = document.querySelector('[data-br-lat="' + i + '"]');
+    const ln = document.querySelector('[data-br-lng="' + i + '"]');
+    if(n) b.name = n.value; if(la) b.lat = la.value; if(ln) b.lng = ln.value;
+  });
+  branchDraft.push({ id: uid(), name: "", lat: "", lng: "" });
+  renderBranchRows();
+});
+$("saveBranches").addEventListener("click", function(){
+  branchDraft.forEach((b, i) => {
+    const n = document.querySelector('[data-br-name="' + i + '"]');
+    const la = document.querySelector('[data-br-lat="' + i + '"]');
+    const ln = document.querySelector('[data-br-lng="' + i + '"]');
+    if(n) b.name = n.value.trim(); if(la) b.lat = la.value.trim(); if(ln) b.lng = ln.value.trim();
+  });
+  const valid = branchDraft.filter(b => b.name || b.lat || b.lng);
+  for(const b of valid){
+    if(!b.name || isNaN(Number(b.lat)) || isNaN(Number(b.lng)) || b.lat === "" || b.lng === ""){
+      alert("كل فرع لازم له اسم وإحداثيات صح (خط عرض وخط طول أرقام).");
+      return;
+    }
+    b.lat = Number(b.lat); b.lng = Number(b.lng);
+    if(!b.id) b.id = uid();
+  }
+  const id = branchDraftAccount || $("locAccount").value;
+  if(id === "admin"){
+    state.settings.adminBranches = valid; persistSettings();
+  } else {
+    const emp = state.employees.find(e => e.id === id);
+    if(!emp){ alert("اختار حساب الأول."); return; }
+    emp.branches = valid; persistEmployee(emp);
+  }
+  branchDraft = JSON.parse(JSON.stringify(valid.length ? valid : [{ id: uid(), name: "", lat: "", lng: "" }]));
+  renderBranchRows(); renderAll();
+  alert("اتحفظت الفروع ✅ هتظهر للحساب ده بس في قائمة تسجيل الحضور والانصراف.");
+});
+
+/* ---------- اعتماد الأجهزة وبصمة الهاتف ---------- */
+const DEVICE_REQ_LABELS = { first: "أول هاتف", additional: "هاتف إضافي / تغيير هاتف", admin: "جهاز مدير" };
+function pendingDeviceRequest(empId, deviceId){
+  return (state.deviceRequests || []).find(r =>
+    r.empId === empId && r.deviceId === deviceId && r.status === "pending") || null;
+}
+function sendDeviceRequest(kind){
+  const dev = currentDevice();
+  const empId = kind === "admin" ? "admin" : myId();
+  if(pendingDeviceRequest(empId, dev.deviceId)){
+    alert("طلب اعتماد الجهاز ده مبعوت أصلاً ولسه معلق عند المدير."); return;
+  }
+  let requestType = "admin";
+  if(kind !== "admin"){
+    const emp = myEmployee();
+    requestType = emp && (emp.devices || []).length ? "additional" : "first";
+  }
+  const req = { id: uid(), empId: empId, empName: kind === "admin" ? "المدير (admin)" : myName(),
+    deviceId: dev.deviceId, fingerprint: dev.fingerprint, deviceType: dev.type,
+    requestType: requestType, status: "pending", requestedAt: getServerNow() };
+  state.deviceRequests = state.deviceRequests || [];
+  state.deviceRequests.push(req);
+  persistDeviceRequest(req);
+  renderAll(); if(isAdmin()) renderSettings();
+  alert("اتبعث طلب اعتماد الجهاز للمدير ✅ أول ما يوافق هتقدر تسجل من الجهاز ده.");
+}
+$("sendDeviceRequest").addEventListener("click", () => sendDeviceRequest("employee"));
+$("deviceGateLogout").addEventListener("click", doLogout);
+$("sendAdminDeviceRequest").addEventListener("click", () => sendDeviceRequest("admin"));
+
+function updateDeviceGate(){
+  const gate = $("deviceGateView");
+  if(!session || isAdmin()){ gate.hidden = true; return; }
+  const emp = myEmployee();
+  const approved = canEmployeeUseDevice(emp, getDeviceId(), state.settings.adminDevices);
+  if(approved){
+    gate.hidden = true;
+    if($("appView").hidden && session) $("appView").hidden = false;
+    return;
+  }
+  $("appView").hidden = true;
+  gate.hidden = false;
+  const dev = currentDevice();
+  const pending = pendingDeviceRequest(myId(), dev.deviceId);
+  const rejected = (state.deviceRequests || []).some(r =>
+    r.empId === myId() && r.deviceId === dev.deviceId && r.status === "rejected");
+  $("deviceGateMsg").textContent = pending
+    ? "طلب اعتماد الهاتف ده مبعوت ولسه معلق، استنى موافقة المدير."
+    : rejected
+      ? "المدير رفض اعتماد الهاتف ده قبل كده، تقدر تبعت طلب جديد."
+      : "الهاتف ده لسه مش معتمد لحسابك، ابعت طلب اعتماد للمدير عشان تقدر تسجل حضور وانصراف منه.";
+  $("deviceGateInfo").textContent = "الجهاز الحالي: " + dev.type;
+  $("sendDeviceRequest").disabled = !!pending;
+  $("sendDeviceRequest").textContent = pending
+    ? "الطلب مبعوت — في انتظار موافقة المدير"
+    : "أرسل طلب اعتماد الهاتف إلى المدير";
+}
+function touchDeviceLastSeen(){
+  if(!session) return;
+  const dev = currentDevice(), now = getServerNow();
+  if(isAdminDevice(dev.deviceId, state.settings.adminDevices)){
+    const d = state.settings.adminDevices.find(x => x.deviceId === dev.deviceId);
+    if(d && now - (d.lastSeen || 0) > 60000){ d.lastSeen = now; d.type = dev.type; persistSettings(); }
+  }
+  const emp = myEmployee();
+  if(emp && isDeviceApprovedFor(emp, dev.deviceId)){
+    const d = emp.devices.find(x => x.deviceId === dev.deviceId);
+    if(d && now - (d.lastSeen || 0) > 60000){ d.lastSeen = now; d.type = dev.type; persistEmployee(emp); }
+  }
+}
+function fmtTs(ts){
+  if(!ts) return "—";
+  return fmtDateAr(dateStr(new Date(ts))) + " " + fmtTime(ts);
+}
+function renderDeviceRequests(){
+  const reqs = (state.deviceRequests || []).slice()
+    .sort((a, b) => (a.status === "pending" ? 0 : 1) - (b.status === "pending" ? 0 : 1) ||
+                    b.requestedAt - a.requestedAt);
+  const pendingCount = reqs.filter(r => r.status === "pending").length;
+  $("devicePendingCount").textContent = pendingCount + " معلق";
+  $("deviceRequestsList").innerHTML = reqs.length ? reqs.map(r => {
+    const st = LEAVE_STATUS[r.status] || [r.status, "b-grey"];
+    let html = '<div class="leave-strip"><div class="row"><b>' + esc(r.empName || empName(r.empId)) +
+      " — " + esc(DEVICE_REQ_LABELS[r.requestType] || r.requestType) + '</b>' +
+      '<span class="badge ' + st[1] + '">' + st[0] + "</span></div>" +
+      '<div class="row"><span>نوع الجهاز: ' + esc(r.deviceType) + "</span>" +
+      '<span class="hint">وقت الطلب: ' + fmtTs(r.requestedAt) + "</span></div>";
+    if(r.status === "pending"){
+      html += '<div class="chat-actions" style="margin-top:9px">' +
+        '<button type="button" class="btn3d btn-green btn-sm" data-dev-approve="' + r.id + '">موافقة واعتماد الجهاز</button>' +
+        '<button type="button" class="btn3d btn-red btn-sm" data-dev-reject="' + r.id + '">رفض</button></div>';
+    }
+    return html + "</div>";
+  }).join("") : '<div class="empty">مفيش طلبات اعتماد أجهزة لسه.</div>';
+  document.querySelectorAll("[data-dev-approve]").forEach(b =>
+    b.addEventListener("click", () => decideDeviceRequest(b.dataset.devApprove, true)));
+  document.querySelectorAll("[data-dev-reject]").forEach(b =>
+    b.addEventListener("click", () => decideDeviceRequest(b.dataset.devReject, false)));
+  const adminDevs = state.settings.adminDevices || [];
+  $("adminDevicesList").innerHTML = adminDevs.length ? adminDevs.map(d =>
+    '<div class="emp-line"><div class="grow">📱 ' + esc(d.type) +
+    '<div class="sub">اتعتمد: ' + fmtTs(d.approvedAt) + " | آخر ظهور: " + fmtTs(d.lastSeen) + "</div></div>" +
+    '<button type="button" class="btn3d btn-red btn-sm" data-admin-dev-revoke="' + esc(d.deviceId) + '">إلغاء الاعتماد</button></div>'
+  ).join("") : '<div class="empty">لسه مفيش أجهزة مدير معتمدة. ادخل admin من هاتفك أو كمبيوترك ودوس «أرسل طلب اعتماد هذا الجهاز كجهاز مدير» من الرئيسية.</div>';
+  document.querySelectorAll("[data-admin-dev-revoke]").forEach(b =>
+    b.addEventListener("click", function(){
+      if(!confirm("متأكد تلغي اعتماد جهاز المدير ده؟")) return;
+      state.settings.adminDevices = (state.settings.adminDevices || [])
+        .filter(d => d.deviceId !== b.dataset.adminDevRevoke);
+      persistSettings(); renderAll(); renderSettings();
+    }));
+  /* حالة جهاز المدير الحالي في الرئيسية */
+  if(isAdmin()){
+    const dev = currentDevice();
+    const approved = isAdminDevice(dev.deviceId, state.settings.adminDevices);
+    const pending = pendingDeviceRequest("admin", dev.deviceId);
+    $("adminDeviceStatus").className = "alert " + (approved ? "alert-green" : "alert-amber");
+    $("adminDeviceStatus").textContent = approved
+      ? "✅ الجهاز ده (" + dev.type + ") معتمد كجهاز مدير، يقدر يدخل أي حساب موظف."
+      : pending ? "طلب اعتماد الجهاز ده (" + dev.type + ") معلق، وافق عليه من الإعدادات ← طلبات اعتماد الأجهزة."
+      : "الجهاز ده (" + dev.type + ") لسه مش معتمد كجهاز مدير.";
+    $("sendAdminDeviceRequest").disabled = approved || !!pending;
+  }
+}
+function decideDeviceRequest(id, approve){
+  const req = (state.deviceRequests || []).find(r => r.id === id);
+  if(!req || req.status !== "pending") return;
+  if(approve){
+    const devEntry = { deviceId: req.deviceId, type: req.deviceType,
+      fingerprint: req.fingerprint, approvedAt: getServerNow(), lastSeen: getServerNow() };
+    if(req.requestType === "admin" || req.empId === "admin"){
+      state.settings.adminDevices = state.settings.adminDevices || [];
+      if(!isAdminDevice(req.deviceId, state.settings.adminDevices))
+        state.settings.adminDevices.push(devEntry);
+      persistSettings();
+    } else {
+      const emp = state.employees.find(e => e.id === req.empId);
+      if(!emp){ alert("الموظف ده مش موجود أصلاً."); return; }
+      emp.devices = emp.devices || [];
+      if(!isDeviceApprovedFor(emp, req.deviceId)) emp.devices.push(devEntry);
+      persistEmployee(emp);
+    }
+    req.status = "approved";
+  } else {
+    req.status = "rejected";
+  }
+  req.decidedAt = getServerNow();
+  persistDeviceRequest(req);
+  renderAll(); renderSettings();
+}
+function openEmpDevices(empId){
+  const emp = state.employees.find(e => e.id === empId);
+  if(!emp) return;
+  $("empDevicesTitle").textContent = "أجهزة " + emp.name;
+  const devs = emp.devices || [];
+  let html = devs.length ? devs.map(d =>
+    '<div class="emp-line"><div class="grow">📱 ' + esc(d.type) +
+    ' <span class="badge b-green">معتمد ✅</span>' +
+    '<div class="sub">اتعتمد: ' + fmtTs(d.approvedAt) + " | آخر ظهور: " + fmtTs(d.lastSeen) + "</div></div>" +
+    '<button type="button" class="btn3d btn-red btn-sm" data-emp-dev-revoke="' + esc(d.deviceId) + '">إلغاء الاعتماد</button></div>'
+  ).join("") : '<div class="empty">لا يوجد جهاز معتمد للموظف ده لسه.</div>';
+  const reqs = (state.deviceRequests || []).filter(r => r.empId === emp.id)
+    .sort((a, b) => b.requestedAt - a.requestedAt);
+  if(reqs.length){
+    html += "<h3 style='margin:14px 0 8px'>طلبات الاعتماد</h3>" + reqs.map(r => {
+      const st = LEAVE_STATUS[r.status] || [r.status, "b-grey"];
+      return '<div class="event-line"><span>' + esc(DEVICE_REQ_LABELS[r.requestType] || r.requestType) +
+        " — " + esc(r.deviceType) + '</span><span class="badge ' + st[1] + '">' + st[0] + "</span>" +
+        '<span class="hint">' + fmtTs(r.requestedAt) + "</span></div>";
+    }).join("");
+  }
+  $("empDevicesBody").innerHTML = html;
+  document.querySelectorAll("[data-emp-dev-revoke]").forEach(b =>
+    b.addEventListener("click", function(){
+      if(!confirm("متأكد تلغي اعتماد الجهاز ده لـ " + emp.name + "؟")) return;
+      emp.devices = (emp.devices || []).filter(d => d.deviceId !== b.dataset.empDevRevoke);
+      persistEmployee(emp); renderAll(); renderSettings(); openEmpDevices(emp.id);
+    }));
+  $("empDevicesModal").classList.add("open");
+}
+
+/* ---------- عرض عام وساعات لحظية ---------- */
+function renderAll(){
+  if(!session) return;
+  if(!isAdmin() && !myEmployee()){ doLogout(); return; }  /* الموظف اتحذف */
+  $("whoAmI").textContent = "أهلاً، " + myName();
+  $("navSettings").style.display = isAdmin() ? "" : "none";
+  $("adminDeviceCard").hidden = !isAdmin();
+  if(isAdmin()) renderDeviceRequests();
+  updateDeviceGate();
+  renderHome();
+  renderRegister();
+  renderLeaves();
+  if(currentView === "settings" && isAdmin() &&
+     !(document.activeElement && $("view-settings").contains(document.activeElement) &&
+       ["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName)))
+    renderSettings();
+  if($("geoModal").classList.contains("open")) updateGeoState();
+}
+let lastMinute = -1;
+function tickClocks(){
+  const now = new Date(getServerNow());
+  $("homeDay").textContent = DAYS_AR[now.getDay()];
+  $("homeDate").textContent = now.getDate() + "/" + (now.getMonth() + 1) + "/" + now.getFullYear();
+  let h = now.getHours(); const ap = h >= 12 ? "مساءً" : "صباحاً"; h = h % 12 || 12;
+  $("homeClock").textContent = h + ":" + pad(now.getMinutes()) + " " + ap;
+  $("geoClock").textContent = fmtTimeSec(now);
+  $("geoDate").textContent = DAYS_AR[now.getDay()] + " — " + now.getDate() + "/" +
+    (now.getMonth() + 1) + "/" + now.getFullYear() + " — " + ap;
+  if(now.getMinutes() !== lastMinute){
+    lastMinute = now.getMinutes();
+    if(session){ renderHome(); renderRegister(); }
+  }
+}
+setInterval(tickClocks, 1000);
+tickClocks();
+initData();
+</script>
+</body>
+</html>

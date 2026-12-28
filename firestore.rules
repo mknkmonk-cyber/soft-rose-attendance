@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// قواعد تطبيق حضور وانصراف «سوفت روز»
+// ملحوظة مهمة: الدخول في التطبيق بـ admin/admin واسم/باسورد الموظف
+// بيتم جوه التطبيق نفسه (مش Firebase Auth)، فالقواعد دي بتسمح بالقراءة
+// والكتابة على مجموعات التطبيق الخمسة بس، وأي حد معاه رابط
+// التطبيق وإعدادات المشروع يقدر يوصل للبيانات دي.
+// عشان كده: الرابط يتبعت لموظفين الشركة بس، ومتتنشرش في أي مكان عام.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // حسابات الموظفين وفروعهم وأرصدة إجازاتهم
+    match /employees/{employeeId} {
+      allow read, write: if true;
+    }
+
+    // سجلات الحضور والانصراف والبريك
+    match /attendance/{recordId} {
+      allow read, write: if true;
+    }
+
+    // طلبات الإجازة
+    match /leaves/{leaveId} {
+      allow read, write: if true;
+    }
+
+    // طلبات اعتماد أجهزة الموظفين وأجهزة المدير
+    match /deviceRequests/{requestId} {
+      allow read, write: if true;
+    }
+
+    // إعدادات التطبيق (فترة السماح، تعليق التسجيل، فروع المدير، أجهزة المدير)
+    match /settings/{docId} {
+      allow read, write: if true;
+    }
+
+    // أي حاجة تانية مقفولة
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
