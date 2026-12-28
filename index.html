@@ -22,19 +22,19 @@
     --grey:#6d5a64;--grey-dark:#46363f;
   }
   html,body{margin:0;padding:0}
-  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
   button{font-family:inherit;cursor:pointer}
-  input,select,textarea{font-family:inherit;font-size:16px;width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  input,select,textarea{font-family:inherit;font-size:14px;width:100%;padding:9px 10px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
   input:focus,select:focus{outline:none;border-color:var(--rose)}
-  label{display:block;font-weight:700;margin:0 0 5px;font-size:14px}
+  label{display:block;font-weight:700;margin:0 0 4px;font-size:12.5px}
   .field{margin-bottom:12px;min-width:0}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media(max-width:420px){.grid2{grid-template-columns:1fr 1fr;gap:8px}}
   /* أزرار 3D */
   .btn3d{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:14px;
-    padding:12px 16px;font-size:16px;font-weight:800;color:#fff;background:var(--rose);
+    padding:10px 13px;font-size:14px;font-weight:800;color:#fff;background:var(--rose);
     box-shadow:0 5px 0 var(--rose-dark),0 8px 14px rgba(0,0,0,.18);transition:transform .05s,box-shadow .05s;
-    min-height:48px;text-align:center;word-break:break-word}
+    min-height:43px;text-align:center;word-break:break-word}
   .btn3d:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--rose-dark),0 3px 6px rgba(0,0,0,.18)}
   .btn3d:disabled{opacity:.45;cursor:not-allowed}
   .btn-green{background:var(--green);box-shadow:0 5px 0 var(--green-dark),0 8px 14px rgba(0,0,0,.18)}
@@ -47,48 +47,48 @@
   .btn-grey:active:not(:disabled){box-shadow:0 1px 0 var(--grey-dark)}
   .btn-amber{background:var(--amber);box-shadow:0 5px 0 #9c5f00,0 8px 14px rgba(0,0,0,.18)}
   .btn-amber:active:not(:disabled){box-shadow:0 1px 0 #9c5f00}
-  .btn-sm{padding:8px 12px;font-size:14px;min-height:42px;border-radius:11px}
+  .btn-sm{padding:7px 10px;font-size:12.5px;min-height:38px;border-radius:11px}
   .btn-block{width:100%}
   #modeBanner{background:#fff3cd;color:#7a5b00;border-bottom:2px solid #e6c65c;text-align:center;
-    padding:8px 10px;font-weight:800;font-size:14px;position:sticky;top:0;z-index:60}
+    padding:7px 9px;font-weight:800;font-size:12.5px;position:sticky;top:0;z-index:60}
   /* الدخول */
   #loginView{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px 14px}
-  .login-card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 20px;width:100%;max-width:400px;
+  .login-card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 17px;width:100%;max-width:400px;
     box-shadow:0 14px 34px rgba(194,24,91,.16)}
   .logo{text-align:center;margin-bottom:18px}
-  .logo .rose{font-size:52px;line-height:1}
-  .logo h1{margin:6px 0 0;color:var(--rose);font-size:30px}
+  .logo .rose{font-size:44px;line-height:1}
+  .logo h1{margin:5px 0 0;color:var(--rose);font-size:26px}
   .logo p{margin:2px 0 0;color:var(--muted);font-weight:700}
   .err{color:var(--red);font-weight:800;text-align:center;min-height:24px;margin:8px 0}
   /* التطبيق */
   header.top{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,var(--rose),#e91e63);color:#fff;
     display:flex;align-items:center;gap:8px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
-  header.top .brand{font-weight:900;font-size:19px;white-space:nowrap}
-  header.top .who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:14px;opacity:.95}
-  main{padding:14px 12px 104px;max-width:860px;margin:0 auto}
-  .card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 14px;margin-bottom:14px;
+  header.top .brand{font-weight:900;font-size:16.5px;white-space:nowrap}
+  header.top .who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:12.5px;opacity:.95}
+  main{padding:12px 10px 96px;max-width:860px;margin:0 auto}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px 11px;margin-bottom:12px;
     box-shadow:0 6px 18px rgba(194,24,91,.08)}
-  .card h2{margin:0 0 12px;font-size:20px;color:var(--rose-dark)}
+  .card h2{margin:0 0 10px;font-size:17px;color:var(--rose-dark)}
   .clock-card{text-align:center;background:linear-gradient(160deg,#fff,var(--rose-soft))}
-  .clock-day{font-size:19px;font-weight:900}
+  .clock-day{font-size:16.5px;font-weight:900}
   .clock-date{color:var(--muted);font-weight:700}
-  .clock-time{font-size:42px;font-weight:900;color:var(--rose);direction:ltr;line-height:1.15}
+  .clock-time{font-size:34px;font-weight:900;color:var(--rose);direction:ltr;line-height:1.15}
   .table-wrap{overflow-x:auto;border:2px solid var(--line);border-radius:14px;background:#fff}
   table{border-collapse:collapse;width:100%;min-width:340px}
-  th,td{border:1px solid var(--line);padding:9px 7px;text-align:center;font-size:14px;vertical-align:middle}
+  th,td{border:1px solid var(--line);padding:7px 5px;text-align:center;font-size:12.5px;vertical-align:middle}
   th{background:var(--rose-soft);color:var(--rose-dark);font-weight:900;white-space:nowrap}
   tbody tr.emp-row{cursor:pointer}
   tbody tr.emp-row:active{background:var(--rose-soft)}
-  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}
+  .badge{display:inline-block;padding:2px 7px;border-radius:999px;font-weight:800;font-size:11.5px;white-space:nowrap}
   .b-green{background:#e2f4e8;color:var(--green-dark)} .b-red{background:#fde4e4;color:var(--red-dark)}
   .b-amber{background:#fff1d6;color:#8a5a00} .b-grey{background:#eee7eb;color:var(--grey-dark)}
   .b-blue{background:#e1eefc;color:var(--blue-dark)}
   .empty{text-align:center;color:var(--muted);font-weight:700;padding:18px 8px}
   .notice-table{width:100%;min-width:0}
   .notice-table td{text-align:right;font-weight:800;background:#fff8e6}
-  .notice-title{background:var(--amber)!important;color:#fff;text-align:center!important;font-size:16px}
+  .notice-title{background:var(--amber)!important;color:#fff;text-align:center!important;font-size:14px}
   .big-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-  .big-actions .btn3d{font-size:19px;padding:18px 8px;border-radius:18px}
+  .big-actions .btn3d{font-size:16px;padding:15px 7px;border-radius:18px}
   .alert{border-radius:14px;padding:12px;font-weight:800;text-align:center;margin-bottom:12px;border:2px solid}
   .alert-red{background:#fde4e4;color:var(--red-dark);border-color:#f3a8a8}
   .alert-green{background:#e2f4e8;color:var(--green-dark);border-color:#9fd8b4}
@@ -97,24 +97,24 @@
   nav.bottom{position:fixed;bottom:0;right:0;left:0;z-index:50;background:#fff;border-top:2px solid var(--line);
     display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:8px 6px calc(8px + env(safe-area-inset-bottom));
     box-shadow:0 -6px 18px rgba(0,0,0,.12)}
-  nav.bottom button{border:none;background:transparent;border-radius:14px;padding:8px 2px;font-weight:900;font-size:13px;
-    color:var(--muted);min-height:56px;line-height:1.3}
-  nav.bottom button .ic{display:block;font-size:22px;line-height:1.1}
+  nav.bottom button{border:none;background:transparent;border-radius:13px;padding:7px 2px;font-weight:900;font-size:11.5px;
+    color:var(--muted);min-height:50px;line-height:1.3}
+  nav.bottom button .ic{display:block;font-size:19px;line-height:1.1}
   nav.bottom button.active{background:var(--rose);color:#fff;box-shadow:0 4px 0 var(--rose-dark)}
   /* منبثقات */
   .overlay{position:fixed;inset:0;background:rgba(43,10,24,.55);z-index:80;display:none;align-items:flex-end;justify-content:center}
   .overlay.open{display:flex}
   .sheet{background:#fff;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
   @media(min-width:640px){.overlay{align-items:center;padding:16px}.sheet{border-radius:22px}}
-  .sheet h2{margin:0 0 12px;color:var(--rose-dark);font-size:21px;text-align:center}
+  .sheet h2{margin:0 0 10px;color:var(--rose-dark);font-size:18px;text-align:center}
   .time-box{border:2px solid var(--line);border-radius:16px;background:var(--rose-soft);text-align:center;padding:12px;margin-bottom:14px}
-  .time-box .t{font-size:38px;font-weight:900;color:var(--rose);direction:ltr;line-height:1.15}
+  .time-box .t{font-size:32px;font-weight:900;color:var(--rose);direction:ltr;line-height:1.15}
   .time-box .d{font-weight:800;color:var(--ink)}
   .stack{display:grid;gap:11px;margin-top:12px}
   .event-line{display:flex;justify-content:space-between;gap:8px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:9px;font-weight:700;flex-wrap:wrap}
   /* الشات */
-  .chat-box{border:2px solid var(--line);border-radius:16px;background:#fdf2f7;padding:12px;max-height:420px;overflow-y:auto;margin-bottom:12px}
-  .msg{max-width:88%;padding:10px 13px;border-radius:16px;margin-bottom:9px;font-weight:700;white-space:pre-wrap;word-break:break-word}
+  .chat-box{border:2px solid var(--line);border-radius:16px;background:#fdf2f7;padding:10px;max-height:420px;overflow-y:auto;margin-bottom:12px}
+  .msg{max-width:88%;padding:8px 11px;border-radius:15px;margin-bottom:8px;font-size:13.5px;font-weight:700;white-space:pre-wrap;word-break:break-word}
   .msg.bot{background:#fff;border:2px solid var(--line);border-bottom-right-radius:4px}
   .msg.me{background:var(--rose);color:#fff;margin-right:auto;border-bottom-left-radius:4px}
   .chat-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -122,11 +122,11 @@
   .leave-strip .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
   /* الإعدادات */
   .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
-  .tabs button{border:2px solid var(--line);background:#fff;border-radius:13px;padding:11px 2px;font-weight:900;font-size:14px;color:var(--muted);min-height:50px}
+  .tabs button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 2px;font-weight:900;font-size:12.5px;color:var(--muted);min-height:44px}
   .tabs button.active{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 4px 0 var(--rose-dark)}
   .emp-line{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:10px;margin-bottom:9px;flex-wrap:wrap;background:#fff}
   .emp-line .grow{flex:1;min-width:120px;font-weight:900}
-  .emp-line .sub{color:var(--muted);font-weight:700;font-size:13px}
+  .emp-line .sub{color:var(--muted);font-weight:700;font-size:11.5px}
   .time-line{border:2px solid var(--line);border-radius:14px;padding:11px;margin-bottom:10px;background:#fff}
   .time-line .nm{font-weight:900;margin-bottom:8px}
   .time-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
@@ -135,7 +135,7 @@
   .row-flex{display:flex;gap:9px;align-items:end;flex-wrap:wrap}
   .row-flex>*{min-width:0}
   .grow{flex:1}
-  .hint{color:var(--muted);font-weight:700;font-size:13px}
+  .hint{color:var(--muted);font-weight:700;font-size:12px}
   /* PWA: زر التثبيت وشريط التحديث */
   .install-btn{margin-top:12px}
   #updateBar{position:fixed;left:12px;right:12px;bottom:92px;z-index:90;max-width:560px;margin:0 auto;
@@ -146,10 +146,32 @@
   .ios-steps{margin:0 0 14px;padding:0 20px 0 0;font-weight:700;line-height:2}
   .remember-row{display:flex;align-items:center;gap:9px;font-weight:800;margin:2px 0 4px;cursor:pointer}
   .remember-row input{width:22px;height:22px;accent-color:var(--rose);flex:none;margin:0}
-  .dev-credit{text-align:center;color:var(--muted);font-weight:800;font-size:13px;margin:18px 0 0;direction:ltr}
+  .dev-credit{text-align:center;color:var(--muted);font-weight:800;font-size:11.5px;margin:18px 0 0;direction:ltr}
   .leave-one-row{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:9px 10px;margin-bottom:9px;background:#fff;font-weight:700;overflow-x:auto;white-space:nowrap}
   .leave-one-row .grow{flex:1;min-width:170px}
   .leave-one-row .btn3d{flex:none}
+  /* جدولا الرئيسية والتسجيل: كل موظف في سطر واحد من غير تمرير أفقي */
+  .table-wrap.compact{overflow-x:hidden}
+  .compact table{min-width:0;width:100%;table-layout:fixed}
+  .compact th,.compact td{padding:6px 3px;font-size:11.5px;overflow-wrap:anywhere}
+  .compact th{white-space:normal}
+  .compact .badge{font-size:10.5px;padding:2px 5px;white-space:normal}
+  .compact .weekly-row td{background:#e1eefc;color:var(--blue-dark);font-weight:900}
+  .home-table th:nth-child(1){width:29%}.home-table th:nth-child(2){width:20%}
+  .home-table th:nth-child(3){width:20%}.home-table th:nth-child(4){width:15%}
+  .home-table th:nth-child(5){width:16%}
+  .reg-table th:nth-child(1){width:34%}.reg-table th:nth-child(2){width:22%}
+  .reg-table th:nth-child(3){width:22%}.reg-table th:nth-child(4){width:22%}
+  /* اختيارات الشات جوه صندوق الشات */
+  .chat-controls{display:grid;gap:8px;margin-top:4px}
+  .chat-controls .chat-actions{grid-template-columns:1fr 1fr}
+  .chat-controls .btn3d{min-height:40px}
+  .chat-controls input{padding:9px 10px}
+  .leave-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .leave-head h2{flex:1;margin:0;min-width:0}
+  .record-years{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .record-years button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 4px;font-weight:900;font-size:12.5px;color:var(--muted);min-height:42px}
+  .record-years button.active{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 4px 0 var(--rose-dark)}
   #printArea{display:none}
   @media print{
     body>*{display:none!important}
@@ -228,7 +250,7 @@
       <div class="card">
         <h2>حضور وانصراف النهاردة</h2>
         <div class="field"><input id="homeSearch" type="search" placeholder="ابحث باسم الموظف…"></div>
-        <div class="table-wrap"><table>
+        <div class="table-wrap compact"><table class="home-table">
           <thead><tr><th>اسم الموظف</th><th>حضور</th><th>انصراف</th><th>تأخير</th><th>غياب</th></tr></thead>
           <tbody id="homeTbody"></tbody>
         </table></div>
@@ -256,8 +278,8 @@
           <h2 class="grow" style="margin:0">حالة الموظفين لحظياً</h2>
           <button class="btn3d btn-amber btn-sm" id="openLog" type="button">📋 السجل</button>
         </div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>الموظف</th><th>ساعة الحضور</th><th>ساعة الانصراف</th><th>التأخيرات</th><th>الإجازة الأسبوعية</th></tr></thead>
+        <div class="table-wrap compact"><table class="reg-table">
+          <thead><tr><th>الموظف</th><th>ساعة الحضور</th><th>ساعة الانصراف</th><th>التأخيرات</th></tr></thead>
           <tbody id="regTbody"></tbody>
         </table></div>
       </div>
@@ -269,36 +291,14 @@
         <button class="btn3d btn-block" id="openAdminLeaves" type="button">🏖️ طلبات الإجازة <span class="badge b-amber" id="adminLeavePendingCount">0 معلق</span></button>
       </div>
       <div class="card">
-        <h2>طلب إجازة</h2>
+        <div class="leave-head">
+          <h2>طلبات الإجازة</h2>
+          <button class="btn3d btn-blue btn-sm" id="openLeaveRecord" type="button">سجل الإجازات</button>
+        </div>
         <div class="event-line"><span id="leaveEmpName">—</span>
           <span>سنوية: <b id="balAnnual">0</b> يوم</span>
           <span>عارضة: <b id="balCasual">0</b> يوم</span></div>
         <div class="chat-box" id="chatBox"></div>
-        <div class="chat-actions" id="chatActions">
-          <button class="btn3d" id="askAnnual" type="button">إجازة سنوية</button>
-          <button class="btn3d btn-blue" id="askCasual" type="button">إجازة عارضة</button>
-        </div>
-        <div id="leaveForm" hidden style="margin-top:14px">
-          <div class="grid2">
-            <div class="field"><label for="leaveDate">اختار اليوم</label><input id="leaveDate" type="date"></div>
-            <div class="field"><label for="leaveDays">عدد الأيام</label><input id="leaveDays" type="number" min="1" max="60" value="1"></div>
-          </div>
-          <div class="field"><label for="leaveReason">نوع / سبب الإجازة</label>
-            <select id="leaveReason">
-              <option value="مصيف">مصيف</option><option value="امتحانات">امتحانات</option>
-              <option value="مرضي">مرضي</option><option value="أخرى">أخرى</option>
-            </select></div>
-          <div class="alert alert-amber" id="noBalanceMsg" hidden>لا يوجد رصيد إجازات، سوف تُخصم الإجازة من الراتب</div>
-          <div class="stack">
-            <button class="btn3d btn-amber" id="unpaidBtn" type="button" hidden>إجازة بإذن (خصم من الراتب)</button>
-            <button class="btn3d btn-green" id="sendLeave" type="button">أرسل الطلب للمدير</button>
-            <button class="btn3d btn-grey" id="cancelLeave" type="button">إلغاء</button>
-          </div>
-        </div>
-      </div>
-      <div class="card">
-        <h2>طلبات إجازتي</h2>
-        <div id="myLeaves"></div>
       </div>
     </section>
 
@@ -422,6 +422,17 @@
   <div class="stack"><button class="btn3d btn-grey" type="button" data-close="adminLeavesModal">إغلاق</button></div>
 </div></div>
 
+<!-- منبثقة سجل إجازات الموظف -->
+<div class="overlay" id="leaveRecordModal"><div class="sheet">
+  <h2>سجل الإجازات</h2>
+  <div class="record-years">
+    <button type="button" id="leaveRecordCurrent">السنة الحالية</button>
+    <button type="button" id="leaveRecordPrevious">السنة السابقة</button>
+  </div>
+  <div id="leaveRecordList"></div>
+  <div class="stack"><button class="btn3d btn-grey" type="button" data-close="leaveRecordModal">إغلاق</button></div>
+</div></div>
+
 <!-- منبثقة الحضور / الانصراف -->
 <div class="overlay" id="geoModal"><div class="sheet">
   <h2 id="geoTitle">تسجيل حضور</h2>
@@ -505,6 +516,13 @@ let state = defaultState();
 let session = null;         // {role:'admin'} أو {role:'employee', empId}
 let currentView = "home";
 let leaveKind = null;       // 'annual' | 'casual' | 'unpaid'
+let leaveDraft = null;      // خطوات طلب الإجازة جوه الشات
+let leaveChatSeen = new Set();
+let leaveResetTimer = null;
+let leaveChatToken = 0;
+let leaveRecordYearOffset = 0;
+let employeesLoaded = false;
+let leavesLoaded = false;
 let logRowsCache = [];
 let adminLeaveRowsCache = [];
 let branchDraft = [];
@@ -515,7 +533,7 @@ let serverSyncTimer = null;
 
 function defaultState(){
   return { employees: [], attendance: [], leaves: [], deviceRequests: [],
-           settings: { graceMinutes: 30, registrationSuspended: false, adminBranches: [], adminDevices: [] } };
+           settings: { graceMinutes: 30, registrationSuspended: false, adminBranches: [], adminDevices: [], adminFirstDeviceClaimed: false } };
 }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 9); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
@@ -579,6 +597,7 @@ function initData(){
       const maybeReady = () => { if(gotEmployees && gotSettings && !dataReady){ dataReady = true; onDataReady(); } };
       db.collection("employees").onSnapshot(snap => {
         state.employees = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+        employeesLoaded = true; migrateEmployeeBalances();
         gotEmployees = true; maybeReady(); renderAll();
       }, firebaseErr);
       db.collection("attendance").onSnapshot(snap => {
@@ -587,6 +606,7 @@ function initData(){
       }, firebaseErr);
       db.collection("leaves").onSnapshot(snap => {
         state.leaves = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+        leavesLoaded = true; migrateEmployeeBalances();
         renderAll();
       }, firebaseErr);
       db.collection("deviceRequests").onSnapshot(snap => {
@@ -609,6 +629,7 @@ function initData(){
   /* وضع تجريبي محلي */
   $("modeBanner").hidden = false;
   loadLocal();
+  employeesLoaded = true; leavesLoaded = true; migrateEmployeeBalances();
   dataReady = true;
   onDataReady();
 }
@@ -748,6 +769,21 @@ function deviceStatusForEmployee(emp, requests){
   if((requests || []).some(r => emp && r.empId === emp.id && r.status === "pending")) return "pending";
   return "none";
 }
+/* أول جهاز لأي حساب يتعتمد أوتوماتيكياً من غير طلب.
+   أي جهاز بعد كده يحتاج طلب اعتماد، وإلغاء اعتماد أول جهاز
+   ما يفتحش الاعتماد الأوتوماتيكي من جديد (firstDeviceClaimed). */
+function shouldAutoApproveFirstDevice(claimed, approvedDevices, requests, ownerId, deviceId){
+  if(claimed) return false;
+  if((approvedDevices || []).length) return false;
+  const others = (requests || []).filter(r => r.empId === ownerId &&
+    (r.status === "pending" || r.status === "rejected" || r.status === "approved"));
+  if(others.some(r => r.deviceId !== deviceId)) return false;
+  return true;
+}
+function autoApproveDeviceEntry(dev, now){
+  return { deviceId: dev.deviceId, type: dev.type, fingerprint: dev.fingerprint,
+           approvedAt: now, lastSeen: now, autoApproved: true };
+}
 
 /* ---------- المستخدم الحالي ---------- */
 function isAdmin(){ return session && session.role === "admin"; }
@@ -804,9 +840,8 @@ function summarize(emp, ds){
   if(firstIn && emp.officialIn){
     const d = new Date(firstIn.ts);
     const late = (d.getHours() * 60 + d.getMinutes()) - minutesOfDay(emp.officialIn);
-    if(late > state.settings.graceMinutes){ delayText = "ربع يوم (تأخير " + late + " دقيقة)"; delayClass = "b-red"; }
-    else if(late > 0){ delayText = "تأخير " + late + " دقيقة"; delayClass = "b-amber"; }
-    else { delayText = "في الميعاد"; delayClass = "b-green"; }
+    if(late > state.settings.graceMinutes){ delayText = "ربع يوم"; delayClass = "b-red"; }
+    else { delayText = "—"; delayClass = "b-grey"; }
   }
   let absenceText, absenceClass;
   const dow = parseDateStr(ds).getDay();
@@ -833,6 +868,7 @@ function doLogin(sess){
   syncServerTime();
   if(serverSyncTimer) clearInterval(serverSyncTimer);
   serverSyncTimer = setInterval(syncServerTime, 5 * 60 * 1000);
+  ensureFirstDeviceApproval();
   touchDeviceLastSeen();
   switchView("home");
   renderAll();
@@ -903,6 +939,7 @@ function switchView(v){
   document.querySelectorAll("#bottomNav button").forEach(b =>
     b.classList.toggle("active", b.dataset.view === v));
   if(v === "settings") renderSettings();
+  if(v === "leaves") resetChat();
   renderAll();
 }
 document.querySelectorAll("#bottomNav button").forEach(b =>
@@ -922,10 +959,16 @@ $("openAdminLeaves").addEventListener("click", function(){
 function renderHome(){
   const q = ($("homeSearch").value || "").trim();
   const ds = todayStr();
+  const dow = parseDateStr(ds).getDay();
   const rows = state.employees.filter(e => !q || e.name.includes(q)).map(e => {
     const s = summarize(e, ds);
-    return '<tr class="emp-row" data-emp="' + e.id + '"><td><b>' + esc(e.name) + "</b>" +
-      (s.suspicious ? ' <span title="تسجيل بموقع مشتبه فيه">⚠</span>' : "") + "</td>" +
+    const nameCell = "<td><b>" + esc(e.name) + "</b>" +
+      (s.suspicious ? ' <span title="تسجيل بموقع مشتبه فيه">⚠</span>' : "") + "</td>";
+    if(Number(e.weeklyOff) === dow){
+      return '<tr class="emp-row weekly-row" data-emp="' + e.id + '">' + nameCell +
+        '<td colspan="4">إجازة أسبوعية</td></tr>';
+    }
+    return '<tr class="emp-row" data-emp="' + e.id + '">' + nameCell +
       "<td>" + (s.firstIn ? fmtTime(s.firstIn.ts) : "—") + "</td>" +
       "<td>" + (s.lastOut ? fmtTime(s.lastOut.ts) : "—") + "</td>" +
       '<td><span class="badge ' + s.delayClass + '">' + esc(s.delayText) + "</span></td>" +
@@ -942,21 +985,21 @@ $("homeSearch").addEventListener("input", renderHome);
 
 function renderRegister(){
   $("suspendedBanner").hidden = !state.settings.registrationSuspended;
-  const ds = todayStr(), dow = new Date(getServerNow()).getDay();
+  const ds = todayStr(), dow = parseDateStr(ds).getDay();
   const rows = state.employees.map(e => {
     const s = summarize(e, ds);
-    const weekly = Number(e.weeklyOff) >= 0 ? DAYS_AR[Number(e.weeklyOff)] : "مفيش";
-    const weeklyCell = Number(e.weeklyOff) === dow
-      ? '<span class="badge b-blue">النهاردة (' + weekly + ")</span>" : esc(weekly);
-    return "<tr><td><b>" + esc(e.name) + "</b>" +
-      (s.suspicious ? ' <span title="تسجيل بموقع مشتبه فيه">⚠</span>' : "") + "</td>" +
+    const nameCell = "<td><b>" + esc(e.name) + "</b>" +
+      (s.suspicious ? ' <span title="تسجيل بموقع مشتبه فيه">⚠</span>' : "") + "</td>";
+    if(Number(e.weeklyOff) === dow){
+      return '<tr class="weekly-row">' + nameCell + '<td colspan="3">إجازة أسبوعية</td></tr>';
+    }
+    return "<tr>" + nameCell +
       "<td>" + (s.firstIn ? fmtTime(s.firstIn.ts) : "—") + "</td>" +
       "<td>" + (s.lastOut ? fmtTime(s.lastOut.ts) : "—") + "</td>" +
-      '<td><span class="badge ' + s.delayClass + '">' + esc(s.delayText) + "</span></td>" +
-      "<td>" + weeklyCell + "</td></tr>";
+      '<td><span class="badge ' + s.delayClass + '">' + esc(s.delayText) + "</span></td></tr>";
   });
   $("regTbody").innerHTML = rows.length ? rows.join("") :
-    '<tr><td colspan="5" class="empty">لسه مفيش موظفين مسجلين.</td></tr>';
+    '<tr><td colspan="4" class="empty">لسه مفيش موظفين مسجلين.</td></tr>';
 }
 
 function openEmpModal(empId){
@@ -1193,115 +1236,342 @@ $("exportLogPdf").addEventListener("click", function(){
 });
 
 /* ---------- طلبات الإجازة (شات بوت) ---------- */
+/* ---------- أرصدة الإجازات بالسنة ----------
+   الرصيد الأساسي محفوظ في baseAnnualBalance/baseCasualBalance،
+   والمتاح في أي سنة = الأساسي ناقص خصومات إجازات نفس السنة المقبولة.
+   كده أول كل سنة (1/1) الرصيد يتجدد لوحده، وسجل السنة اللي فاتت
+   يفضل موجود، والخصم عند الموافقة ما يتكررش لأنه محسوب من
+   الإجازات المقبولة مش بيتخصم من رقم بيتغير كل مرة. */
+function leaveYearOf(leave){
+  return leave && leave.startDate ? Number(String(leave.startDate).slice(0, 4)) : null;
+}
+function parsedDeduction(leave, which){
+  const text = String((leave && leave.deductedFrom) || "");
+  const m = text.match(which === "annual"
+    ? /اتخصم\s+(\d+)\s+يوم من السنوية/ : /اتخصم\s+(\d+)\s+يوم من العارضة/);
+  return m ? Number(m[1]) : 0;
+}
+function approvedDeductions(empId, year){
+  let annual = 0, casual = 0;
+  state.leaves.forEach(l => {
+    if(l.empId === empId && l.status === "approved" && leaveYearOf(l) === year){
+      annual += parsedDeduction(l, "annual");
+      casual += parsedDeduction(l, "casual");
+    }
+  });
+  return { annual: annual, casual: casual };
+}
+function baseBalances(emp, year){
+  let storedYear = Number(emp.balanceYear) || 0;
+  if(!storedYear && emp.baseAnnualBalance == null && emp.baseCasualBalance == null){
+    /* موظف قديم من غير سنة رصيد: آخر سنة فيها خصم معتمد هي سنة الرصيد المحفوظ */
+    state.leaves.forEach(l => {
+      const y = leaveYearOf(l);
+      if(l.empId === emp.id && l.status === "approved" && y && y <= year &&
+         (parsedDeduction(l, "annual") || parsedDeduction(l, "casual")))
+        storedYear = Math.max(storedYear, y);
+    });
+  }
+  storedYear = storedYear || year;
+  const ded = approvedDeductions(emp.id, storedYear);
+  return {
+    annual: emp.baseAnnualBalance != null ? Number(emp.baseAnnualBalance) || 0
+      : (Number(emp.annualBalance) || 0) + ded.annual,
+    casual: emp.baseCasualBalance != null ? Number(emp.baseCasualBalance) || 0
+      : (Number(emp.casualBalance) || 0) + ded.casual
+  };
+}
+function effectiveBalances(emp, year){
+  if(!emp) return { annual: 0, casual: 0 };
+  const y = year || new Date(getServerNow()).getFullYear();
+  const base = baseBalances(emp, y);
+  const ded = approvedDeductions(emp.id, y);
+  return { annual: Math.max(0, base.annual - ded.annual),
+           casual: Math.max(0, base.casual - ded.casual) };
+}
+/* ترحيل الموظفين القدام مرة واحدة: تثبيت الرصيد الأساسي وسنة الرصيد
+   عشان التجدد السنوي يشتغل من غير ما سجل قديم يضيع */
+function migrateEmployeeBalances(){
+  if(!employeesLoaded || !leavesLoaded) return;
+  const year = new Date(getServerNow()).getFullYear();
+  state.employees.forEach(emp => {
+    let changed = false;
+    if(emp.baseAnnualBalance == null || emp.baseCasualBalance == null || !emp.balanceYear){
+      const base = baseBalances(emp, year);
+      emp.baseAnnualBalance = base.annual;
+      emp.baseCasualBalance = base.casual;
+      emp.balanceYear = Number(emp.balanceYear) || year;
+      changed = true;
+    }
+    if(Number(emp.balanceYear) < year){
+      emp.balanceYear = year;
+      changed = true;
+    }
+    const eff = effectiveBalances(emp, year);
+    if(emp.annualBalance !== eff.annual || emp.casualBalance !== eff.casual){
+      emp.annualBalance = eff.annual;
+      emp.casualBalance = eff.casual;
+      changed = true;
+    }
+    if(changed) persistEmployee(emp);
+  });
+}
+function leaveRangeEnd(startDate, days){
+  return dateStr(new Date(parseDateStr(startDate).getTime() + (Math.max(1, days) - 1) * 864e5));
+}
+function overlappingLeave(empId, startDate, days, excludeId){
+  const end = leaveRangeEnd(startDate, days);
+  return state.leaves.find(l => l.empId === empId && l.id !== excludeId &&
+    (l.status === "pending" || l.status === "approved") &&
+    startDate <= leaveRangeEnd(l.startDate, l.days) && l.startDate <= end) || null;
+}
+
+/* ---------- طلبات الإجازة (شات بوكس) ---------- */
 const LEAVE_KIND_LABELS = { annual: "إجازة سنوية", casual: "إجازة عارضة", unpaid: "إجازة بإذن" };
 const LEAVE_STATUS = { pending: ["معلق", "b-amber"], approved: ["مقبولة", "b-green"], rejected: ["مرفوضة", "b-red"] };
 function addMsg(text, who){
+  const key = (who || "bot") + "|" + text;
+  if(leaveChatSeen.has(key)) return false;   /* مفيش كلمة/رسالة تتكرر في الشات */
+  leaveChatSeen.add(key);
   const div = document.createElement("div");
   div.className = "msg " + (who || "bot");
   div.textContent = text;
-  $("chatBox").appendChild(div);
-  $("chatBox").scrollTop = $("chatBox").scrollHeight;
+  const box = $("chatBox");
+  const controls = box.querySelector(".chat-controls");
+  if(controls) box.insertBefore(div, controls); else box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return true;
+}
+function setChatControls(build){
+  const box = $("chatBox");
+  const old = box.querySelector(".chat-controls");
+  if(old) old.remove();
+  if(!build) return null;
+  const wrap = document.createElement("div");
+  wrap.className = "chat-controls";
+  box.appendChild(wrap);
+  build(wrap);
+  box.scrollTop = box.scrollHeight;
+  return wrap;
+}
+function chatButton(parent, text, cls, onClick){
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "btn3d btn-sm " + (cls || "");
+  b.textContent = text;
+  b.addEventListener("click", onClick);
+  parent.appendChild(b);
+  return b;
+}
+function chatCancelButton(parent){
+  return chatButton(parent, "إلغاء", "btn-grey", function(){ resetChat(); });
 }
 function resetChat(){
-  $("chatBox").innerHTML = "";
-  $("leaveForm").hidden = true;
+  leaveChatToken++;
+  if(leaveResetTimer){ clearTimeout(leaveResetTimer); leaveResetTimer = null; }
+  leaveChatSeen = new Set();
   leaveKind = null;
+  leaveDraft = null;
+  $("chatBox").innerHTML = "";
   if(isAdmin()){
-    addMsg("أهلاً يا مدير 🌹 دي شاشة طلبات الإجازة، دوس زر «طلبات الإجازة» فوق عشان توافق أو ترفض وتصدّر PDF.");
-  } else {
-    const e = myEmployee();
-    addMsg("أهلاً " + (e ? e.name : "") + " 🌹 عايز تطلب إجازة؟ اختار نوعها من الزرارين اللي تحت.");
+    addMsg("طلبات الموظفين المعلقة في زر «طلبات الإجازة» فوق.");
+    return;
   }
+  addMsg("اختار نوع الإجازة:");
+  setChatControls(function(wrap){
+    const row = document.createElement("div");
+    row.className = "chat-actions";
+    wrap.appendChild(row);
+    chatButton(row, "إجازة سنوية", "", function(){ startLeave("annual"); });
+    chatButton(row, "إجازة عارضة", "btn-blue", function(){ startLeave("casual"); });
+  });
 }
 function renderLeaves(){
   const e = myEmployee();
+  const bal = effectiveBalances(e);
   $("leaveEmpName").textContent = myName();
-  $("balAnnual").textContent = e ? e.annualBalance : "—";
-  $("balCasual").textContent = e ? e.casualBalance : "—";
-  /* طلبات الموظف ده بس */
-  const mine = isAdmin() ? [] :
-    state.leaves.filter(l => l.empId === myId()).sort((a, b) => b.requestedAt - a.requestedAt);
-  $("myLeaves").innerHTML = isAdmin()
-    ? '<div class="empty">أنت داخل كمدير، طلبات الموظفين المعلقة في زر «طلبات الإجازة» فوق.</div>'
-    : (mine.length ? mine.map(leaveStrip).join("")
-                   : '<div class="empty">لسه مقدمتش أي طلب إجازة.</div>');
-  /* قسم الأدمن */
+  $("balAnnual").textContent = e ? bal.annual : "—";
+  $("balCasual").textContent = e ? bal.casual : "—";
+  $("openLeaveRecord").hidden = isAdmin();
   $("adminLeavesCard").hidden = !isAdmin();
   if(isAdmin()) renderAdminLeaves();
-}
-function leaveStrip(l){
-  const st = LEAVE_STATUS[l.status] || [l.status, "b-grey"];
-  return '<div class="leave-strip"><div class="row"><b>' + esc(LEAVE_KIND_LABELS[l.kind] || l.kind) +
-    " — " + esc(l.reason) + '</b><span class="badge ' + st[1] + '">' + st[0] + "</span></div>" +
-    '<div class="row"><span>تاريخ الإجازة: ' + fmtDateAr(l.startDate) + "</span><span>عدد الأيام: " + l.days + "</span></div>" +
-    '<div class="row"><span class="hint">تاريخ طلب الإجازة: ' + fmtDateAr(dateStr(new Date(l.requestedAt))) +
-    " " + fmtTime(l.requestedAt) + "</span>" +
-    (l.deductedFrom ? '<span class="hint">' + esc(l.deductedFrom) + "</span>" : "") + "</div></div>";
+  if($("leaveRecordModal").classList.contains("open")) renderLeaveRecord();
 }
 function startLeave(kind){
-  if(isAdmin()){ addMsg("أنت المدير، طلبات الإجازة بيقدمها الموظفين من حساباتهم."); return; }
+  if(isAdmin()) return;
   leaveKind = kind;
-  addMsg(LEAVE_KIND_LABELS[kind], "me");
-  addMsg("تمام، اختار اليوم وعدد الأيام ونوع الإجازة، وبعدين دوس «أرسل الطلب للمدير».");
-  $("leaveForm").hidden = false;
-  if(!$("leaveDate").value) $("leaveDate").value = todayStr();
-  updateLeaveBalanceHint();
+  leaveDraft = { kind: kind, startDate: "", days: 1, reason: "" };
+  setChatControls(null);   /* الزرين يختفوا والشات يكمل */
+  const bal = effectiveBalances(myEmployee());
+  addMsg("رصيد السنوية: " + bal.annual + " يوم — رصيد العارضة: " + bal.casual + " يوم");
+  if(bal.annual + bal.casual <= 0){
+    addMsg("انتهى رصيد الإجازات، سوف تُخصم الإجازة من الراتب.");
+    setChatControls(function(wrap){
+      chatButton(wrap, "إجازة بإذن (خصم من الراتب)", "btn-amber", function(){
+        leaveKind = "unpaid";
+        leaveDraft.kind = "unpaid";
+        askLeaveDate();
+      });
+      chatCancelButton(wrap);
+    });
+    return;
+  }
+  askLeaveDate();
 }
-function updateLeaveBalanceHint(){
-  const e = myEmployee(); if(!e) return;
-  const total = Number(e.annualBalance || 0) + Number(e.casualBalance || 0);
-  const noBalance = total <= 0 && leaveKind !== "unpaid";
-  $("noBalanceMsg").hidden = !noBalance;
-  $("unpaidBtn").hidden = !noBalance;
+function askLeaveDate(){
+  setChatControls(null);
+  addMsg("حدد تاريخ الإجازة:");
+  setChatControls(function(wrap){
+    const input = document.createElement("input");
+    input.type = "date";
+    input.id = "chatLeaveDate";
+    input.value = leaveDraft.startDate || todayStr();
+    wrap.appendChild(input);
+    chatButton(wrap, "متابعة", "btn-green", function(){
+      const startDate = input.value;
+      if(!startDate){ addMsg("اختار التاريخ الأول."); return; }
+      if(overlappingLeave(myId(), startDate, 1)){
+        addMsg("عندك طلب إجازة معلق أو مقبول في اليوم ده، اختار يوم تاني.");
+        return;
+      }
+      leaveDraft.startDate = startDate;
+      setChatControls(null);
+      addMsg(fmtDateAr(startDate), "me");
+      askLeaveDays();
+    });
+    chatCancelButton(wrap);
+  });
 }
-$("askAnnual").addEventListener("click", () => startLeave("annual"));
-$("askCasual").addEventListener("click", () => startLeave("casual"));
-$("cancelLeave").addEventListener("click", function(){
-  $("leaveForm").hidden = true; leaveKind = null; addMsg("تمام، اتلغى الطلب.");
-});
-$("unpaidBtn").addEventListener("click", function(){
-  leaveKind = "unpaid";
-  addMsg("إجازة بإذن (خصم من الراتب)", "me");
-  addMsg("تمام، هتتبعت كإجازة بإذن وتتخصم من الراتب لو المدير وافق. دوس «أرسل الطلب للمدير».");
-  updateLeaveBalanceHint();
-});
-$("sendLeave").addEventListener("click", function(){
-  if(isAdmin() || !leaveKind) return;
-  const startDate = $("leaveDate").value;
-  const days = Math.max(1, Number($("leaveDays").value) || 1);
-  const reason = $("leaveReason").value;
-  if(!startDate){ alert("اختار يوم الإجازة الأول."); return; }
-  const leave = { id: uid(), empId: myId(), kind: leaveKind, reason: reason,
-    startDate: startDate, days: days, requestedAt: getServerNow(),
+function askLeaveDays(){
+  addMsg("كام يوم؟");
+  setChatControls(function(wrap){
+    const input = document.createElement("input");
+    input.type = "number";
+    input.id = "chatLeaveDays";
+    input.min = "1"; input.max = "60";
+    input.value = String(leaveDraft.days || 1);
+    wrap.appendChild(input);
+    chatButton(wrap, "متابعة", "btn-green", function(){
+      const days = Math.max(1, Math.min(60, Number(input.value) || 0));
+      if(!days){ addMsg("اكتب عدد الأيام."); return; }
+      if(overlappingLeave(myId(), leaveDraft.startDate, days)){
+        addMsg("الفترة دي بتتداخل مع طلب إجازة معلق أو مقبول عندك، قلّل عدد الأيام.");
+        return;
+      }
+      leaveDraft.days = days;
+      setChatControls(null);
+      addMsg(days + " يوم", "me");
+      askLeaveReason();
+    });
+    chatCancelButton(wrap);
+  });
+}
+function askLeaveReason(){
+  addMsg("اختار السبب:");
+  setChatControls(function(wrap){
+    const row = document.createElement("div");
+    row.className = "chat-actions";
+    wrap.appendChild(row);
+    ["مصيف", "امتحانات", "مرضي", "أخرى"].forEach(function(reason){
+      chatButton(row, reason, "btn-blue", function(){
+        leaveDraft.reason = reason;
+        setChatControls(null);
+        addMsg(reason, "me");
+        askLeaveSend();
+      });
+    });
+    chatCancelButton(wrap);
+  });
+}
+function askLeaveSend(){
+  addMsg("جاهز للإرسال؟");
+  setChatControls(function(wrap){
+    chatButton(wrap, "أرسل الطلب للمدير", "btn-green", sendLeaveRequest);
+    chatCancelButton(wrap);
+  });
+}
+function sendLeaveRequest(){
+  if(isAdmin() || !leaveDraft || !leaveDraft.startDate || !leaveDraft.reason) return;
+  if(overlappingLeave(myId(), leaveDraft.startDate, leaveDraft.days)){
+    addMsg("عندك طلب إجازة معلق أو مقبول بيتداخل مع الفترة دي، الطلب ما اتبعتش.");
+    return;
+  }
+  const leave = { id: uid(), empId: myId(), kind: leaveDraft.kind, reason: leaveDraft.reason,
+    startDate: leaveDraft.startDate, days: leaveDraft.days,
+    year: leaveYearOf(leaveDraft), requestedAt: getServerNow(),
     status: "pending", deductedFrom: "" };
   state.leaves.push(leave);
   persistLeave(leave);
-  addMsg("اتطلبت " + LEAVE_KIND_LABELS[leaveKind] + " (" + reason + ") من " +
-    fmtDateAr(startDate) + " لمدة " + days + " يوم.", "me");
-  addMsg("وصل طلبك للمدير ✅ حالته دلوقتي «معلق» وهتلاقيها تحت، وأول ما يوافق أو يرفض هتتحدث هنا لحظياً.");
-  $("leaveForm").hidden = true; leaveKind = null;
+  setChatControls(null);
+  addMsg("تم إرسال طلب الإجازة ✅");
+  leaveKind = null;
+  leaveDraft = null;
   renderAll();
+  const token = leaveChatToken;
+  leaveResetTimer = setTimeout(function(){
+    if(token === leaveChatToken && currentView === "leaves") resetChat();
+  }, 2000);
+}
+/* سجل إجازات الموظف: سنة حالية / سنة سابقة */
+function renderLeaveRecord(){
+  const year = new Date(getServerNow()).getFullYear() + leaveRecordYearOffset;
+  $("leaveRecordCurrent").textContent = "السنة الحالية (" + new Date(getServerNow()).getFullYear() + ")";
+  $("leaveRecordPrevious").textContent = "السنة السابقة (" + (new Date(getServerNow()).getFullYear() - 1) + ")";
+  $("leaveRecordCurrent").classList.toggle("active", leaveRecordYearOffset === 0);
+  $("leaveRecordPrevious").classList.toggle("active", leaveRecordYearOffset === -1);
+  const mine = state.leaves
+    .filter(l => l.empId === myId() && leaveYearOf(l) === year)
+    .sort((a, b) => b.startDate.localeCompare(a.startDate) || b.requestedAt - a.requestedAt);
+  $("leaveRecordList").innerHTML = mine.length ? mine.map(l => {
+    const st = LEAVE_STATUS[l.status] || [l.status, "b-grey"];
+    return '<div class="leave-strip"><div class="row"><b>' +
+      esc(LEAVE_KIND_LABELS[l.kind] || l.kind) + " — " + esc(l.reason) +
+      '</b><span class="badge ' + st[1] + '">' + st[0] + "</span></div>" +
+      '<div class="row"><span>تاريخ الإجازة: ' + fmtDateAr(l.startDate) +
+      "</span><span>عدد الأيام: " + l.days + "</span></div>" +
+      '<div class="row"><span class="hint">تاريخ الطلب: ' +
+      fmtDateAr(dateStr(new Date(l.requestedAt))) + "</span>" +
+      (l.deductedFrom ? '<span class="hint">' + esc(l.deductedFrom) + "</span>" : "") +
+      "</div></div>";
+  }).join("") : '<div class="empty">مفيش إجازات مطلوبة في سنة ' + year + ".</div>";
+}
+$("openLeaveRecord").addEventListener("click", function(){
+  leaveRecordYearOffset = 0;
+  renderLeaveRecord();
+  $("leaveRecordModal").classList.add("open");
+});
+$("leaveRecordCurrent").addEventListener("click", function(){
+  leaveRecordYearOffset = 0; renderLeaveRecord();
+});
+$("leaveRecordPrevious").addEventListener("click", function(){
+  leaveRecordYearOffset = -1; renderLeaveRecord();
 });
 
-/* خصم الرصيد عند الموافقة (مرة واحدة بس) */
-function deductBalance(emp, leave){
-  let remaining = leave.days, fromAnnual = 0, fromCasual = 0;
-  const annualFirst = leave.kind === "annual" || leave.reason === "امتحانات" || leave.reason === "مرضي";
-  if(leave.kind !== "unpaid"){
+/* خصم الرصيد عند الموافقة: يتحسب من رصيد سنة الإجازة نفسها
+   ومرة واحدة بس، لأن الحالة بعدها مش pending */
+function allocateDeduction(kind, reason, days, availAnnual, availCasual){
+  let remaining = days, fromAnnual = 0, fromCasual = 0;
+  const annualFirst = kind === "annual" || reason === "امتحانات" || reason === "مرضي";
+  if(kind !== "unpaid"){
     if(annualFirst){
-      fromAnnual = Math.min(remaining, Number(emp.annualBalance || 0)); remaining -= fromAnnual;
-      fromCasual = Math.min(remaining, Number(emp.casualBalance || 0)); remaining -= fromCasual;
-    } else { /* عارضة */
-      fromCasual = Math.min(remaining, Number(emp.casualBalance || 0)); remaining -= fromCasual;
+      fromAnnual = Math.min(remaining, Math.max(0, availAnnual)); remaining -= fromAnnual;
+      fromCasual = Math.min(remaining, Math.max(0, availCasual)); remaining -= fromCasual;
+    } else {
+      fromCasual = Math.min(remaining, Math.max(0, availCasual)); remaining -= fromCasual;
     }
   }
-  emp.annualBalance = Number(emp.annualBalance || 0) - fromAnnual;
-  emp.casualBalance = Number(emp.casualBalance || 0) - fromCasual;
   const parts = [];
   if(fromAnnual) parts.push("اتخصم " + fromAnnual + " يوم من السنوية");
   if(fromCasual) parts.push("اتخصم " + fromCasual + " يوم من العارضة");
   if(remaining > 0) parts.push(remaining + " يوم خصم من الراتب (إجازة بإذن)");
-  return parts.join("، ") || "من غير خصم رصيد";
+  return { fromAnnual: fromAnnual, fromCasual: fromCasual, remaining: remaining,
+           text: parts.join("، ") || "من غير خصم رصيد" };
+}
+function deductBalance(emp, leave){
+  const avail = effectiveBalances(emp, leaveYearOf(leave));
+  const alloc = allocateDeduction(leave.kind, leave.reason, leave.days,
+    avail.annual, avail.casual);
+  return alloc.text;
 }
 function renderAdminLeaves(){
   const q = ($("adminLeaveSearch").value || "").trim();
@@ -1337,8 +1607,18 @@ function decideLeave(id, approve){
   if(!leave || leave.status !== "pending") return;   /* الخصم مرة واحدة بس */
   if(approve){
     const emp = state.employees.find(e => e.id === leave.empId);
-    if(emp){ leave.deductedFrom = deductBalance(emp, leave); persistEmployee(emp); }
-    leave.status = "approved";
+    if(emp){
+      migrateEmployeeBalances();
+      leave.deductedFrom = deductBalance(emp, leave);
+      leave.status = "approved";
+      const eff = effectiveBalances(emp);
+      emp.annualBalance = eff.annual;
+      emp.casualBalance = eff.casual;
+      emp.balanceYear = new Date(getServerNow()).getFullYear();
+      persistEmployee(emp);
+    } else {
+      leave.status = "approved";
+    }
   } else {
     leave.status = "rejected";
   }
@@ -1374,6 +1654,10 @@ $("addEmployee").addEventListener("click", function(){
   const emp = { id: uid(), name: name, password: pass, code: code, job: $("newJob").value,
     annualBalance: Math.max(0, Number($("newAnnual").value) || 0),
     casualBalance: Math.max(0, Number($("newCasual").value) || 0),
+    baseAnnualBalance: Math.max(0, Number($("newAnnual").value) || 0),
+    baseCasualBalance: Math.max(0, Number($("newCasual").value) || 0),
+    balanceYear: new Date(getServerNow()).getFullYear(),
+    firstDeviceClaimed: false,
     weeklyOff: Number($("newWeeklyOff").value),
     officialIn: $("newIn").value || "10:00", officialOut: $("newOut").value || "18:00",
     branches: [], devices: [] };
@@ -1397,7 +1681,8 @@ function renderSettings(){
       : '<span class="badge b-grey">📱 لا يوجد جهاز</span>';
     return '<div class="emp-line"><div class="grow" data-emp-details="' + e.id + '" style="cursor:pointer">' +
     esc(e.code) + " — " + esc(e.name) + " " + dbadge +
-    '<div class="sub">' + esc(e.job) + " | سنوية " + e.annualBalance + " | عارضة " + e.casualBalance +
+    '<div class="sub">' + esc(e.job) + " | سنوية " + effectiveBalances(e).annual +
+    " | عارضة " + effectiveBalances(e).casual +
     " | إجازة أسبوعية: " + (Number(e.weeklyOff) >= 0 ? DAYS_AR[Number(e.weeklyOff)] : "مفيش") + "</div></div>" +
     '<button type="button" class="btn3d btn-grey btn-sm" data-devices="' + e.id + '">الأجهزة</button>' +
     '<button type="button" class="btn3d btn-blue btn-sm" data-pass="' + e.id + '">تغيير باسورد</button>' +
@@ -1413,12 +1698,18 @@ function renderSettings(){
   }));
   document.querySelectorAll("[data-bal]").forEach(b => b.addEventListener("click", function(){
     const emp = state.employees.find(e => e.id === b.dataset.bal); if(!emp) return;
-    const a = prompt("رصيد الإجازة السنوية لـ " + emp.name + " (يوم):", emp.annualBalance);
+    const eff = effectiveBalances(emp);
+    const a = prompt("رصيد الإجازة السنوية لـ " + emp.name + " (يوم):", eff.annual);
     if(a === null) return;
-    const c = prompt("رصيد الإجازة العارضة لـ " + emp.name + " (يوم):", emp.casualBalance);
+    const c = prompt("رصيد الإجازة العارضة لـ " + emp.name + " (يوم):", eff.casual);
     if(c === null) return;
+    const year = new Date(getServerNow()).getFullYear();
+    const ded = approvedDeductions(emp.id, year);
     emp.annualBalance = Math.max(0, Number(a) || 0);
     emp.casualBalance = Math.max(0, Number(c) || 0);
+    emp.baseAnnualBalance = emp.annualBalance + ded.annual;
+    emp.baseCasualBalance = emp.casualBalance + ded.casual;
+    emp.balanceYear = year;
     persistEmployee(emp); renderAll(); renderSettings();
   }));
   document.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", function(){
@@ -1579,6 +1870,44 @@ function pendingDeviceRequest(empId, deviceId){
   return (state.deviceRequests || []).find(r =>
     r.empId === empId && r.deviceId === deviceId && r.status === "pending") || null;
 }
+function ensureFirstDeviceApproval(){
+  if(!session) return false;
+  const dev = currentDevice();
+  const now = getServerNow();
+  if(isAdmin()){
+    const adminDevices = state.settings.adminDevices || [];
+    if(isAdminDevice(dev.deviceId, adminDevices)){
+      if(!state.settings.adminFirstDeviceClaimed){
+        state.settings.adminFirstDeviceClaimed = true; persistSettings();
+      }
+      return false;
+    }
+    if(!shouldAutoApproveFirstDevice(state.settings.adminFirstDeviceClaimed,
+        adminDevices, state.deviceRequests, "admin", dev.deviceId)) return false;
+    state.settings.adminDevices = adminDevices.concat([autoApproveDeviceEntry(dev, now)]);
+    state.settings.adminFirstDeviceClaimed = true;
+    persistSettings();
+    const pending = pendingDeviceRequest("admin", dev.deviceId);
+    if(pending){ pending.status = "approved"; pending.decidedAt = now; persistDeviceRequest(pending); }
+    return true;
+  }
+  const emp = myEmployee();
+  if(!emp) return false;
+  if(canEmployeeUseDevice(emp, dev.deviceId, state.settings.adminDevices)){
+    if(isDeviceApprovedFor(emp, dev.deviceId) && !emp.firstDeviceClaimed){
+      emp.firstDeviceClaimed = true; persistEmployee(emp);
+    }
+    return false;
+  }
+  if(!shouldAutoApproveFirstDevice(emp.firstDeviceClaimed, emp.devices,
+      state.deviceRequests, emp.id, dev.deviceId)) return false;
+  emp.devices = (emp.devices || []).concat([autoApproveDeviceEntry(dev, now)]);
+  emp.firstDeviceClaimed = true;
+  persistEmployee(emp);
+  const pending = pendingDeviceRequest(emp.id, dev.deviceId);
+  if(pending){ pending.status = "approved"; pending.decidedAt = now; persistDeviceRequest(pending); }
+  return true;
+}
 function sendDeviceRequest(kind){
   const dev = currentDevice();
   const empId = kind === "admin" ? "admin" : myId();
@@ -1596,6 +1925,14 @@ function sendDeviceRequest(kind){
   state.deviceRequests = state.deviceRequests || [];
   state.deviceRequests.push(req);
   persistDeviceRequest(req);
+  if(kind === "admin"){
+    if(!state.settings.adminFirstDeviceClaimed){
+      state.settings.adminFirstDeviceClaimed = true; persistSettings();
+    }
+  } else {
+    const emp = myEmployee();
+    if(emp && !emp.firstDeviceClaimed){ emp.firstDeviceClaimed = true; persistEmployee(emp); }
+  }
   renderAll(); if(isAdmin()) renderSettings();
   alert("اتبعث طلب اعتماد الجهاز للمدير ✅ أول ما يوافق هتقدر تسجل من الجهاز ده.");
 }
@@ -1707,12 +2044,14 @@ function decideDeviceRequest(id, approve){
       state.settings.adminDevices = state.settings.adminDevices || [];
       if(!isAdminDevice(req.deviceId, state.settings.adminDevices))
         state.settings.adminDevices.push(devEntry);
+      state.settings.adminFirstDeviceClaimed = true;
       persistSettings();
     } else {
       const emp = state.employees.find(e => e.id === req.empId);
       if(!emp){ alert("الموظف ده مش موجود أصلاً."); return; }
       emp.devices = emp.devices || [];
       if(!isDeviceApprovedFor(emp, req.deviceId)) emp.devices.push(devEntry);
+      emp.firstDeviceClaimed = true;
       persistEmployee(emp);
     }
     req.status = "approved";
