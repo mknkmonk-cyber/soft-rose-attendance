@@ -2,7 +2,7 @@
    هيكل التطبيق بس في الكاش، وبيانات Firebase/Firestore عمرها ما تتكاش.
    غيّر رقم النسخة مع كل تحديث عشان الكاش القديم يتمسح. */
 "use strict";
-const CACHE_VERSION = "soft-rose-v1";
+const CACHE_VERSION = "soft-rose-v2";
 const SHELL = [
   "./",
   "./index.html",

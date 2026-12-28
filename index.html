@@ -144,6 +144,12 @@
   #updateBar[hidden]{display:none}
   #updateBar .grow{flex:1;min-width:0}
   .ios-steps{margin:0 0 14px;padding:0 20px 0 0;font-weight:700;line-height:2}
+  .remember-row{display:flex;align-items:center;gap:9px;font-weight:800;margin:2px 0 4px;cursor:pointer}
+  .remember-row input{width:22px;height:22px;accent-color:var(--rose);flex:none;margin:0}
+  .dev-credit{text-align:center;color:var(--muted);font-weight:800;font-size:13px;margin:18px 0 0;direction:ltr}
+  .leave-one-row{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:9px 10px;margin-bottom:9px;background:#fff;font-weight:700;overflow-x:auto;white-space:nowrap}
+  .leave-one-row .grow{flex:1;min-width:170px}
+  .leave-one-row .btn3d{flex:none}
   #printArea{display:none}
   @media print{
     body>*{display:none!important}
@@ -163,7 +169,6 @@
 <section id="loginView">
   <form class="login-card" id="loginForm">
     <div class="logo">
-      <div class="rose">🌹</div>
       <h1>سوفت روز</h1>
       <p>Soft Rose — الحضور والانصراف</p>
     </div>
@@ -171,10 +176,11 @@
       <input id="loginUser" autocomplete="username" placeholder="اكتب اسم المستخدم" required></div>
     <div class="field"><label for="loginPass">الباسورد</label>
       <input id="loginPass" type="password" autocomplete="current-password" placeholder="اكتب الباسورد" required></div>
+    <label class="remember-row" for="rememberLogin"><input id="rememberLogin" type="checkbox">حفظ البيانات على الجهاز ده</label>
     <div class="err" id="loginErr"></div>
     <button class="btn3d btn-block" id="loginBtn" type="submit">تسجيل الدخول</button>
     <button class="btn3d btn-blue btn-block install-btn" type="button" data-install>📲 تثبيت التطبيق على الجهاز</button>
-    <p class="hint" style="text-align:center;margin:12px 0 0">المدير: admin / admin — والموظف يدخل باسمه والباسورد اللي الأدمن عملهوله.</p>
+    <p class="dev-credit">Developed by Amir Lamay | Made In Egypt</p>
   </form>
 </section>
 
@@ -259,6 +265,9 @@
 
     <!-- طلبات الإجازة -->
     <section id="view-leaves" hidden>
+      <div class="card" id="adminLeavesCard" hidden>
+        <button class="btn3d btn-block" id="openAdminLeaves" type="button">🏖️ طلبات الإجازة <span class="badge b-amber" id="adminLeavePendingCount">0 معلق</span></button>
+      </div>
       <div class="card">
         <h2>طلب إجازة</h2>
         <div class="event-line"><span id="leaveEmpName">—</span>
@@ -291,25 +300,12 @@
         <h2>طلبات إجازتي</h2>
         <div id="myLeaves"></div>
       </div>
-      <div class="card" id="adminLeavesCard" hidden>
-        <h2>طلبات الإجازة (كل الموظفين)</h2>
-        <div class="field"><input id="adminLeaveSearch" type="search" placeholder="ابحث باسم الموظف…"></div>
-        <div class="grid2">
-          <div class="field"><label for="adminLeaveFrom">من تاريخ</label><input id="adminLeaveFrom" type="date"></div>
-          <div class="field"><label for="adminLeaveTo">إلى تاريخ</label><input id="adminLeaveTo" type="date"></div>
-        </div>
-        <button class="btn3d btn-amber btn-block" id="exportLeavesPdf" type="button" style="margin-bottom:12px">تصدير PDF</button>
-        <div id="adminLeaves"></div>
-      </div>
     </section>
 
     <!-- الإعدادات (أدمن فقط) -->
     <section id="view-settings" hidden>
       <div class="card">
-        <h2>📱 طلبات اعتماد الأجهزة <span class="badge b-amber" id="devicePendingCount">0 معلق</span></h2>
-        <div id="deviceRequestsList"></div>
-        <h3 style="margin:16px 0 8px;color:var(--rose-dark)">أجهزة المدير المعتمدة</h3>
-        <div id="adminDevicesList"></div>
+        <button class="btn3d btn-blue btn-block" id="openDeviceRequests" type="button">📱 طلبات اعتماد الأجهزة <span class="badge b-amber" id="devicePendingCount">0 معلق</span></button>
       </div>
       <div class="tabs" id="settingsTabs">
         <button type="button" data-tab="accounts" class="active">الحسابات</button>
@@ -379,6 +375,7 @@
         </div>
       </div>
     </section>
+    <p class="dev-credit">Developed by Amir Lamay | Made In Egypt</p>
   </main>
 
   <nav class="bottom" id="bottomNav">
@@ -401,6 +398,28 @@
   <h2 id="empDevicesTitle">أجهزة الموظف</h2>
   <div id="empDevicesBody"></div>
   <div class="stack"><button class="btn3d btn-grey" type="button" data-close="empDevicesModal">إغلاق</button></div>
+</div></div>
+
+<!-- منبثقة طلبات اعتماد الأجهزة -->
+<div class="overlay" id="deviceRequestsModal"><div class="sheet">
+  <h2>📱 طلبات اعتماد الأجهزة</h2>
+  <div id="deviceRequestsList"></div>
+  <h3 style="margin:16px 0 8px;color:var(--rose-dark)">أجهزة المدير المعتمدة</h3>
+  <div id="adminDevicesList"></div>
+  <div class="stack"><button class="btn3d btn-grey" type="button" data-close="deviceRequestsModal">إغلاق</button></div>
+</div></div>
+
+<!-- منبثقة طلبات الإجازة المعلقة (أدمن) -->
+<div class="overlay" id="adminLeavesModal"><div class="sheet">
+  <h2>🏖️ طلبات الإجازة</h2>
+  <div class="field"><input id="adminLeaveSearch" type="search" placeholder="ابحث باسم الموظف…"></div>
+  <div class="grid2">
+    <div class="field"><label for="adminLeaveFrom">من تاريخ</label><input id="adminLeaveFrom" type="date"></div>
+    <div class="field"><label for="adminLeaveTo">إلى تاريخ</label><input id="adminLeaveTo" type="date"></div>
+  </div>
+  <button class="btn3d btn-amber btn-block" id="exportLeavesPdf" type="button" style="margin-bottom:12px">تصدير PDF</button>
+  <div id="adminLeaves"></div>
+  <div class="stack"><button class="btn3d btn-grey" type="button" data-close="adminLeavesModal">إغلاق</button></div>
 </div></div>
 
 <!-- منبثقة الحضور / الانصراف -->
@@ -828,6 +847,7 @@ function doLogout(){
   $("appView").hidden = true;
   $("loginView").style.display = "";
   $("loginPass").value = "";
+  applyRememberedLogin();
 }
 function restoreSession(){
   if(session) return;
@@ -838,13 +858,39 @@ function restoreSession(){
     if(sess.role === "admin" || state.employees.some(e => e.id === sess.empId)) doLogin(sess);
   }catch(e){}
 }
+/* حفظ بيانات الدخول على الجهاز ده بس لو الاختيار مفعّل */
+const REMEMBER_KEY = "softRoseRememberLogin";
+function applyRememberedLogin(){
+  try{
+    const raw = localStorage.getItem(REMEMBER_KEY);
+    if(!raw) return;
+    const saved = JSON.parse(raw);
+    if(saved && saved.user){
+      $("loginUser").value = saved.user;
+      $("loginPass").value = saved.pass || "";
+      $("rememberLogin").checked = true;
+    }
+  }catch(e){}
+}
+function saveRememberedLogin(user, pass){
+  try{
+    if($("rememberLogin").checked)
+      localStorage.setItem(REMEMBER_KEY, JSON.stringify({user: user, pass: pass}));
+    else
+      localStorage.removeItem(REMEMBER_KEY);
+  }catch(e){}
+}
+$("rememberLogin").addEventListener("change", function(){
+  if(!this.checked){ try{ localStorage.removeItem(REMEMBER_KEY); }catch(e){} }
+});
+applyRememberedLogin();
 $("loginForm").addEventListener("submit", function(ev){
   ev.preventDefault();
   if(!dataReady){ $("loginErr").textContent = "استنى ثانية، البيانات لسه بتحمل…"; return; }
   const u = $("loginUser").value.trim(), p = $("loginPass").value;
-  if(u === "admin" && p === "admin"){ $("loginErr").textContent = ""; doLogin({role: "admin"}); return; }
+  if(u === "admin" && p === "admin"){ $("loginErr").textContent = ""; saveRememberedLogin(u, p); doLogin({role: "admin"}); return; }
   const emp = state.employees.find(e => e.name === u && e.password === p);
-  if(emp){ $("loginErr").textContent = ""; doLogin({role: "employee", empId: emp.id}); }
+  if(emp){ $("loginErr").textContent = ""; saveRememberedLogin(u, p); doLogin({role: "employee", empId: emp.id}); }
   else $("loginErr").textContent = "اسم المستخدم أو الباسورد غلط، حاول تاني.";
 });
 $("logoutBtn").addEventListener("click", doLogout);
@@ -863,6 +909,14 @@ document.querySelectorAll("#bottomNav button").forEach(b =>
   b.addEventListener("click", () => switchView(b.dataset.view)));
 document.querySelectorAll("[data-close]").forEach(b =>
   b.addEventListener("click", () => $(b.dataset.close).classList.remove("open")));
+$("openDeviceRequests").addEventListener("click", function(){
+  renderDeviceRequests();
+  $("deviceRequestsModal").classList.add("open");
+});
+$("openAdminLeaves").addEventListener("click", function(){
+  renderAdminLeaves();
+  $("adminLeavesModal").classList.add("open");
+});
 
 /* ---------- عرض الرئيسية وجدول التسجيل ---------- */
 function renderHome(){
@@ -1153,7 +1207,7 @@ function resetChat(){
   $("leaveForm").hidden = true;
   leaveKind = null;
   if(isAdmin()){
-    addMsg("أهلاً يا مدير 🌹 دي شاشة طلبات الإجازة، طلبات كل الموظفين تحت وتقدر توافق أو ترفض وتصدّر PDF.");
+    addMsg("أهلاً يا مدير 🌹 دي شاشة طلبات الإجازة، دوس زر «طلبات الإجازة» فوق عشان توافق أو ترفض وتصدّر PDF.");
   } else {
     const e = myEmployee();
     addMsg("أهلاً " + (e ? e.name : "") + " 🌹 عايز تطلب إجازة؟ اختار نوعها من الزرارين اللي تحت.");
@@ -1168,7 +1222,7 @@ function renderLeaves(){
   const mine = isAdmin() ? [] :
     state.leaves.filter(l => l.empId === myId()).sort((a, b) => b.requestedAt - a.requestedAt);
   $("myLeaves").innerHTML = isAdmin()
-    ? '<div class="empty">أنت داخل كمدير، طلبات الموظفين كلها في القسم اللي تحت.</div>'
+    ? '<div class="empty">أنت داخل كمدير، طلبات الموظفين المعلقة في زر «طلبات الإجازة» فوق.</div>'
     : (mine.length ? mine.map(leaveStrip).join("")
                    : '<div class="empty">لسه مقدمتش أي طلب إجازة.</div>');
   /* قسم الأدمن */
@@ -1252,29 +1306,27 @@ function deductBalance(emp, leave){
 function renderAdminLeaves(){
   const q = ($("adminLeaveSearch").value || "").trim();
   const from = $("adminLeaveFrom").value, to = $("adminLeaveTo").value;
-  const list = state.leaves
+  const filtered = state.leaves
     .filter(l => !q || empName(l.empId).includes(q))
     .filter(l => !from || l.startDate >= from)
     .filter(l => !to || l.startDate <= to)
     .sort((a, b) => b.requestedAt - a.requestedAt);
-  adminLeaveRowsCache = list.map(l => [empName(l.empId), LEAVE_KIND_LABELS[l.kind] || l.kind, l.reason,
+  /* تصدير PDF يفضل زي ما هو: كل الطلبات المطابقة للبحث والتاريخ */
+  adminLeaveRowsCache = filtered.map(l => [empName(l.empId), LEAVE_KIND_LABELS[l.kind] || l.kind, l.reason,
     fmtDateAr(l.startDate), String(l.days), fmtDateAr(dateStr(new Date(l.requestedAt))),
     (LEAVE_STATUS[l.status] || [l.status])[0], l.deductedFrom || "—"]);
-  $("adminLeaves").innerHTML = list.length ? list.map(l => {
-    const st = LEAVE_STATUS[l.status] || [l.status, "b-grey"];
-    let html = '<div class="leave-strip"><div class="row"><b>' + esc(empName(l.empId)) + " — " +
-      esc(LEAVE_KIND_LABELS[l.kind] || l.kind) + " (" + esc(l.reason) + ')</b>' +
-      '<span class="badge ' + st[1] + '">' + st[0] + "</span></div>" +
-      '<div class="row"><span>تاريخ الإجازة: ' + fmtDateAr(l.startDate) + "</span><span>عدد الأيام: " + l.days + "</span></div>" +
-      '<div class="row"><span class="hint">تاريخ الطلب: ' + fmtDateAr(dateStr(new Date(l.requestedAt))) + "</span>" +
-      (l.deductedFrom ? '<span class="hint">' + esc(l.deductedFrom) + "</span>" : "") + "</div>";
-    if(l.status === "pending"){
-      html += '<div class="chat-actions" style="margin-top:9px">' +
-        '<button type="button" class="btn3d btn-green btn-sm" data-approve="' + l.id + '">موافقة</button>' +
-        '<button type="button" class="btn3d btn-red btn-sm" data-reject="' + l.id + '">رفض</button></div>';
-    }
-    return html + "</div>";
-  }).join("") : '<div class="empty">مفيش طلبات إجازة مطابقة.</div>';
+  const pendingAll = state.leaves.filter(l => l.status === "pending").length;
+  $("adminLeavePendingCount").textContent = pendingAll + " معلق";
+  /* المنبثقة تعرض المعلقة بس، كل إجازة في سطر واحد،
+     فاللي يتقبل أو يترفض يختفي منها فوراً لحد ما تفضى */
+  const list = filtered.filter(l => l.status === "pending");
+  $("adminLeaves").innerHTML = list.length ? list.map(l =>
+    '<div class="leave-one-row"><span class="grow"><b>' + esc(empName(l.empId)) + "</b> — " +
+    esc(LEAVE_KIND_LABELS[l.kind] || l.kind) + " (" + esc(l.reason) + ") — " +
+    fmtDateAr(l.startDate) + " — " + l.days + " يوم</span>" +
+    '<button type="button" class="btn3d btn-green btn-sm" data-approve="' + l.id + '">قبول</button>' +
+    '<button type="button" class="btn3d btn-red btn-sm" data-reject="' + l.id + '">رفض</button></div>'
+  ).join("") : '<div class="empty">لا توجد طلبات إجازة معلقة</div>';
   document.querySelectorAll("[data-approve]").forEach(b =>
     b.addEventListener("click", () => decideLeave(b.dataset.approve, true)));
   document.querySelectorAll("[data-reject]").forEach(b =>
@@ -1726,7 +1778,7 @@ function tickClocks(){
   $("homeDay").textContent = DAYS_AR[now.getDay()];
   $("homeDate").textContent = now.getDate() + "/" + (now.getMonth() + 1) + "/" + now.getFullYear();
   let h = now.getHours(); const ap = h >= 12 ? "مساءً" : "صباحاً"; h = h % 12 || 12;
-  $("homeClock").textContent = h + ":" + pad(now.getMinutes()) + " " + ap;
+  $("homeClock").textContent = h + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds()) + " " + ap;
   $("geoClock").textContent = fmtTimeSec(now);
   $("geoDate").textContent = DAYS_AR[now.getDay()] + " — " + now.getDate() + "/" +
     (now.getMonth() + 1) + "/" + now.getFullYear() + " — " + ap;
